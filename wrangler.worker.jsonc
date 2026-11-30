@@ -17,6 +17,7 @@
       "migrations_dir": "migrations"
     }
   ],
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
   "vars": {
     "OWNER_GITHUB_ID": "106888210"
   }

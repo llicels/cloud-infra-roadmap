@@ -32,8 +32,8 @@ usa o arquivo de configuração do Worker quando executado pelo Workers Builds.
 Para testar a publicação localmente, rode `npm run build` seguido de
 `npx wrangler deploy --config wrangler.worker.jsonc --dry-run`.
 
-O Wrangler pode provisionar o D1 na primeira publicação. Abra o banco
-`cloud-infra-roadmap` vinculado como `DB` e aplique
-`migrations/0001_roadmap.sql` antes de importar o estado de origem. Use a URL
-pública do Worker para registrar o callback `/auth/callback`. Configure
+O Wrangler pode provisionar o D1 na primeira publicação. A primeira consulta
+a `/api/progress` cria as tabelas, se necessário, e importa o progresso do
+endereço anterior quando o banco está vazio. Use a URL pública do Worker para
+registrar o callback `/auth/callback`. Configure
 `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` nos bindings de produção.
