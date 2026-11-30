@@ -601,6 +601,13 @@
       invalid_state: 'A validação do login expirou. Tente entrar novamente.',
       invalid_callback: 'A resposta do login não foi válida. Tente entrar novamente.',
       service_unavailable: 'O serviço de login está temporariamente indisponível.',
+      github_token_unavailable: 'O Worker não conseguiu trocar o código pelo token do GitHub. Inicie o login de novo.',
+      github_account_unavailable: 'O GitHub autorizou o login, mas o Worker não conseguiu consultar sua conta.',
+      github_client_rejected: 'O GitHub recusou as credenciais do OAuth App. Confira o Client ID e o Client Secret na Cloudflare.',
+      github_callback_mismatch: 'O GitHub recusou o endereço de retorno. Confira a Authorization callback URL do OAuth App.',
+      github_code_expired: 'O código de login expirou ou já foi usado. Inicie um novo login pelo botão.',
+      github_email_unverified: 'Verifique seu e-mail principal na conta do GitHub e tente novamente.',
+      github_token_rejected: 'O GitHub recusou o token ao consultar a conta. Inicie um novo login pelo botão.',
       oauth_failed: 'Não foi possível concluir o login. Tente novamente.',
       session_failed: 'Não foi possível criar sua sessão. Tente entrar novamente.'
     };

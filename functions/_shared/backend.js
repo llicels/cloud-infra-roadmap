@@ -69,9 +69,9 @@ export function githubHeaders(token) {
   return headers;
 }
 
-export async function remoteFetch(url, options = {}) {
-  try { return await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(10000) }); }
-  catch (_) { throw new HttpError(502, 'github_unavailable'); }
+export async function remoteFetch(url, options, errorCode) {
+  try { return await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(15000) }); }
+  catch (_) { throw new HttpError(502, errorCode); }
 }
 
 export async function pkceChallenge(verifier) {

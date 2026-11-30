@@ -321,14 +321,14 @@ window.ROADMAP = {
       "number": 8,
       "title": "Anthropic: Claude Certified Developer – Foundations",
       "period": "Dezembro de 2026 · antes da AZ-900",
-      "objective": "Estudar a teoria da CCDV-F e fazer simulados pelo guia vigente desde 7/12: 70 questões em 120 minutos, 60 pontuadas. Comece por integração, agentes e contexto, que somam 52% da prova. Se for fazer a prova até 6/12, use o guia anterior, indicado no primeiro bloco.",
+      "objective": "Preparar a CCDV-F com uma checklist de leitura, questões de prova e simulados, pelo guia vigente a partir de 7/12. A ordem começa pelos domínios de maior peso. A prova tem 70 questões em até 120 minutos, das quais 60 contam para a nota.",
       "blocks": [
         {
           "id": "e8-b1",
           "code": "8.1",
-          "title": "Messages API, integração e escolha de modelos",
+          "title": "Aplicações e integração · 20%",
           "period": "",
-          "objective": "Revisar Aplicações e integração (20%) e Seleção e otimização de modelos (12%).",
+          "objective": "Entender a Messages API e interpretar cenários de integração.",
           "learn": "Guia oficial CCDV-F a partir de 7/12",
           "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
           "extraReadings": [
@@ -347,101 +347,233 @@ window.ROADMAP = {
             {
               "learn": "Erros da API",
               "url": "https://platform.claude.com/docs/en/api/errors"
+            },
+            {
+              "learn": "Streaming na Messages API",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
             }
           ],
           "steps": [
             {
               "id": "e8-b1-s1",
               "type": "task",
-              "text": "Ler exemplos da Messages API e identificar a estrutura de uma chamada, os eventos de streaming, o stop_reason, a entrada de imagens e o papel da Files API."
+              "text": "Messages API · Entender system, messages, papéis, blocos de conteúdo e como o histórico é enviado a cada chamada."
+            },
+            {
+              "id": "e8-b1-s4",
+              "type": "task",
+              "text": "Respostas da API · Reconhecer tool_use, tool_result, stop_reason e saídas estruturadas. Entender como a API recebe imagens, documentos e arquivos."
+            },
+            {
+              "id": "e8-b1-s5",
+              "type": "task",
+              "text": "Streaming e lotes · Distinguir eventos parciais e finais. Saber quando escolher resposta em tempo real, streaming ou processamento em lote."
             },
             {
               "id": "e8-b1-s2",
               "type": "task",
-              "text": "Comparar tempo real com processamento em lote. Decidir quando tratar rate limits, sobrecarga e timeouts com retry e quando corrigir a requisição. Explicar por que se fixam as versões do modelo e do prompt no CI."
+              "text": "Erros e recuperação · Diferenciar requisição inválida, rate limit, sobrecarga e timeout. Saber quando corrigir a entrada, tentar de novo ou usar fallback."
             },
             {
-              "id": "e8-b1-s3",
+              "id": "e8-b1-s6",
               "type": "task",
-              "text": "Comparar modelos por qualidade, latência e custo. Revisar quando ajustar o esforço de raciocínio, o orçamento de tokens e a posição dos pontos de cache."
+              "text": "Aplicação e configuração · Entender quais dados entram e saem da aplicação, onde ficam instruções e histórico, por que versionar prompts e modelos e como dependências e configurações variam entre ambientes e no CI."
             }
           ],
-          "readyWhen": "Consigo diagnosticar uma integração que interrompe o streaming cedo e justificar a escolha de modelo e cache.",
-          "estimate": "2–3 horas"
+          "readyWhen": "Consigo explicar a escolha de integração e interpretar erros de API e streaming em questões.",
+          "estimate": "75–115 minutos"
         },
         {
           "id": "e8-b2",
           "code": "8.2",
-          "title": "Agentes, ferramentas e MCP",
+          "title": "Agentes e workflows · 17%",
           "period": "",
-          "objective": "Revisar Agentes e workflows (17%) e Ferramentas e MCP (10%).",
+          "objective": "Comparar arquiteturas e interpretar o comportamento de agentes.",
           "learn": "Claude Agent SDK",
           "url": "https://platform.claude.com/docs/en/agent-sdk/overview",
           "extraReadings": [
             {
-              "learn": "Managed Agents",
+              "learn": "Claude Managed Agents",
               "url": "https://platform.claude.com/docs/en/managed-agents/overview"
-            },
-            {
-              "learn": "Arquitetura MCP",
-              "url": "https://modelcontextprotocol.io/docs/learn/architecture"
             }
           ],
           "steps": [
             {
               "id": "e8-b2-s1",
               "type": "task",
-              "text": "Comparar workflow determinístico, loop próprio, Agent SDK e Managed Agents. Explicar quando encerrar o loop, isolar o contexto de subagentes e usar hooks para ações obrigatórias."
+              "text": "Workflow ou agente · Escolher entre passos definidos e decisões delegadas ao modelo considerando previsibilidade, tolerância a erros e auditoria."
             },
             {
-              "id": "e8-b2-s2",
+              "id": "e8-b2-s4",
               "type": "task",
-              "text": "Reconhecer o papel do schema, do tratamento de erros e da resposta enxuta. Em cenários de prova, escolher entre ferramenta nativa, custom tool, Skill e MCP."
+              "text": "Onde o agente roda · Comparar um loop próprio, o Claude Agent SDK e o Claude Managed Agents. Entender o que muda entre execução própria e um ambiente gerenciado."
             },
             {
-              "id": "e8-b2-s3",
+              "id": "e8-b2-s5",
               "type": "task",
-              "text": "Explicar tools, resources e prompts do MCP e quando usar stdio ou HTTP com autenticação."
+              "text": "Orquestração e subagentes · Entender quando delegar, o que cada subagente recebe e quando isolar contexto ou usar memória."
+            },
+            {
+              "id": "e8-b2-s6",
+              "type": "task",
+              "text": "Loop e hooks · Reconhecer por que um agente repete passos ou deixa de parar. Entender quando um hook garante uma ação obrigatória."
             }
           ],
-          "readyWhen": "Consigo escolher uma arquitetura para o cenário e explicar onde ficam a ferramenta, as permissões e a lógica do agente.",
-          "estimate": "2–3 horas"
+          "readyWhen": "Consigo justificar a arquitetura do agente e explicar por que um loop ou uma delegação falhou.",
+          "estimate": "60–90 minutos"
         },
         {
           "id": "e8-b3",
           "code": "8.3",
-          "title": "Prompts, contexto e avaliações",
+          "title": "Engenharia de prompts e contexto · 15%",
           "period": "",
-          "objective": "Revisar Engenharia de prompts e contexto (15%) e Avaliação, testes e depuração (10%).",
-          "learn": "Guia oficial · domínios 4 e 6",
+          "objective": "Escolher como instruir e fornecer contexto ao modelo em cada cenário.",
+          "learn": "Guia oficial · domínio 6",
           "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
           "extraReadings": [],
           "steps": [
             {
+              "id": "e8-b3-s4",
+              "type": "task",
+              "text": "Instruções e exemplos · Saber o que vai na instrução de sistema e o que vai na mensagem do usuário. Comparar zero-shot, one-shot e few-shot."
+            },
+            {
+              "id": "e8-b3-s5",
+              "type": "task",
+              "text": "Revisão de prompts · Identificar se faltou clareza, exemplo, restrição de formato ou validação da entrada."
+            },
+            {
+              "id": "e8-b3-s6",
+              "type": "task",
+              "text": "Sessões longas · Comparar compactação, remoção de saídas antigas de ferramentas, isolamento em subagentes e começo de uma sessão nova."
+            },
+            {
+              "id": "e8-b3-s7",
+              "type": "task",
+              "text": "JSON e schemas · Entender saída estruturada, validação de schema, tratamento de respostas inválidas e o risco de tratar texto livre como dado confiável."
+            },
+            {
               "id": "e8-b3-s1",
               "type": "task",
-              "text": "Comparar contexto completo, recuperação de trechos, poda e compactação. Explicar o papel de citações, JSON validado e ferramentas somente leitura em respostas fundamentadas em documentos."
+              "text": "Respostas com fontes · Saber quando enviar documentos inteiros ou recuperar trechos, como pedir citações e como orientar o modelo a dizer que não encontrou a informação."
+            }
+          ],
+          "readyWhen": "Consigo escolher a correção de prompt, contexto ou formato apropriada para um cenário.",
+          "estimate": "60–95 minutos"
+        },
+        {
+          "id": "e8-b6",
+          "code": "8.4",
+          "title": "Seleção e otimização de modelos · 12%",
+          "period": "",
+          "objective": "Justificar decisões de qualidade, latência e custo.",
+          "learn": "Guia oficial · domínio 5",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "extraReadings": [
+            {
+              "learn": "Cache de prompt",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+            }
+          ],
+          "steps": [
+            {
+              "id": "e8-b6-s1",
+              "type": "task",
+              "text": "Tokens e geração · Entender janela de contexto, orçamento de saída, amostragem, variação entre respostas e níveis de esforço de raciocínio."
+            },
+            {
+              "id": "e8-b1-s3",
+              "type": "task",
+              "text": "Escolha e troca de modelo · Comparar qualidade, latência e custo. Entender o papel das avaliações de regressão antes de trocar a versão."
+            },
+            {
+              "id": "e8-b6-s3",
+              "type": "task",
+              "text": "Diagnóstico de custos · Identificar o que mais pesa e escolher entre cache de prompt, processamento em lote e ajuste do orçamento de tokens."
+            },
+            {
+              "id": "e8-b6-s4",
+              "type": "task",
+              "text": "Cache de prompt · Entender o que pode ser reaproveitado e quando usar pontos de cache únicos, em camadas ou móveis."
+            }
+          ],
+          "readyWhen": "Consigo explicar qual ajuste atende ao objetivo do cenário e como verificar seu efeito.",
+          "estimate": "45–70 minutos"
+        },
+        {
+          "id": "e8-b7",
+          "code": "8.5",
+          "title": "Avaliação, testes e depuração · 10%",
+          "period": "",
+          "objective": "Interpretar avaliações e separar falhas da integração de falhas do modelo.",
+          "learn": "Guia oficial · domínio 4",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "extraReadings": [],
+          "steps": [
+            {
+              "id": "e8-b3-s3",
+              "type": "task",
+              "text": "Desenho da avaliação · Distinguir conjunto de referência (golden set), testes de regressão, testes de comportamento e métricas adequadas ao objetivo."
+            },
+            {
+              "id": "e8-b7-s2",
+              "type": "task",
+              "text": "LLM como avaliador · Entender como exemplos rotulados por pessoas ajudam a calibrar e verificar um avaliador automático."
             },
             {
               "id": "e8-b3-s2",
               "type": "task",
-              "text": "Ler cenários de timeout e desvio de schema. Identificar nos exemplos de traces se o problema é de integração, perda de contexto ou resposta inválida."
-            },
-            {
-              "id": "e8-b3-s3",
-              "type": "task",
-              "text": "Explicar para que servem um conjunto de referência rotulado, a calibração de um avaliador LLM com exemplos humanos e os testes de regressão ao trocar o prompt ou o modelo."
+              "text": "Leitura de traces · Diferenciar alucinação, recusa, agente que faz menos do que deveria, perda de contexto, desvio de formato e saída inconsistente. Identificar se a causa está na integração ou na resposta do modelo."
             }
           ],
-          "readyWhen": "Consigo identificar a causa provável em um cenário, escolher como avaliar a correção e explicar o que incluir no contexto.",
-          "estimate": "2–3 horas"
+          "readyWhen": "Consigo interpretar um trace e escolher uma avaliação que mede o problema relevante.",
+          "estimate": "45–65 minutos"
+        },
+        {
+          "id": "e8-b8",
+          "code": "8.6",
+          "title": "Ferramentas e MCP · 10%",
+          "period": "",
+          "objective": "Escolher como expor uma capacidade ao Claude e onde ela será executada.",
+          "learn": "Arquitetura MCP",
+          "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+          "extraReadings": [
+            {
+              "learn": "Guia oficial · domínio 8",
+              "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+            }
+          ],
+          "steps": [
+            {
+              "id": "e8-b8-s1",
+              "type": "task",
+              "text": "Anatomia de uma ferramenta · Reconhecer o papel do nome, da descrição, do schema de entrada, da resposta enxuta e do tratamento de erros."
+            },
+            {
+              "id": "e8-b8-s2",
+              "type": "task",
+              "text": "Execução e aprovação · Distinguir ferramentas executadas pela aplicação das executadas no servidor. Saber quando pedir aprovação."
+            },
+            {
+              "id": "e8-b2-s3",
+              "type": "task",
+              "text": "MCP · Distinguir tools, resources e prompts. Comparar stdio e HTTP e entender onde entra a autenticação."
+            },
+            {
+              "id": "e8-b2-s2",
+              "type": "task",
+              "text": "Escolha do mecanismo · Justificar em quais cenários usar ferramenta nativa, ferramenta customizada, Skill ou servidor MCP."
+            }
+          ],
+          "readyWhen": "Consigo escolher entre uma ferramenta, uma Skill e MCP e explicar os trade-offs.",
+          "estimate": "45–65 minutos"
         },
         {
           "id": "e8-b4",
-          "code": "8.4",
-          "title": "Claude Code e segurança",
+          "code": "8.7",
+          "title": "Claude Code · 8%",
           "period": "",
-          "objective": "Revisar Claude Code (8%) e Segurança (8%).",
+          "objective": "Entender a configuração do Claude Code e os mecanismos de extensão.",
           "learn": "Configurações do Claude Code",
           "url": "https://code.claude.com/docs/en/settings",
           "extraReadings": [
@@ -454,26 +586,64 @@ window.ROADMAP = {
             {
               "id": "e8-b4-s1",
               "type": "task",
-              "text": "Revisar precedência de CLAUDE.md e settings.json, permissões, sessões e modo headless. Escolher entre Skill, Rule, plugin, hook e subagente para um fluxo recorrente."
+              "text": "Configuração · Entender o que vai em CLAUDE.md e em settings.json, seus escopos e a precedência entre configs."
+            },
+            {
+              "id": "e8-b4-s3",
+              "type": "task",
+              "text": "Operação · Revisar sessões, comandos nativos, permissões, modo headless e streaming. Reconhecer diferenças entre CLI, Desktop, IDE, web e mobile."
+            },
+            {
+              "id": "e8-b4-s4",
+              "type": "task",
+              "text": "Extensões · Saber quando usar Skills, Rules, plugins, hooks, subagentes ou comandos. Entender como uma equipe compartilha essas extensões."
+            }
+          ],
+          "readyWhen": "Consigo reconhecer qual configuração prevalece e qual mecanismo atende a um fluxo.",
+          "estimate": "45–70 minutos"
+        },
+        {
+          "id": "e8-b9",
+          "code": "8.8",
+          "title": "Segurança · 8%",
+          "period": "",
+          "objective": "Identificar controles adequados para proteger dados, ações e credenciais.",
+          "learn": "Guia oficial · domínio 7",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "extraReadings": [],
+          "steps": [
+            {
+              "id": "e8-b9-s1",
+              "type": "task",
+              "text": "Prompt injection e jailbreak · Reconhecer instruções maliciosas em documentos, páginas e respostas de ferramentas. Identificar defesas que preservam a função do agente."
             },
             {
               "id": "e8-b4-s2",
               "type": "task",
-              "text": "Reconhecer quando usar permissões mínimas, validações determinísticas e aprovação humana para ações destrutivas. Explicar como lidar com instruções vindas de documentos e separar chaves por ambiente."
+              "text": "Controles de acesso e ação · Distinguir permissões mínimas, validações determinísticas, hooks e aprovação humana para ações sensíveis."
+            },
+            {
+              "id": "e8-b9-s3",
+              "type": "task",
+              "text": "Credenciais · Entender por que chaves ficam no servidor, quando usar chaves de workspace ou de administração e como separar ambientes, rotacionar chaves e monitorar acesso."
             }
           ],
-          "readyWhen": "Consigo propor uma extensão do Claude Code e indicar onde aplicar cada controle de segurança.",
-          "estimate": "1–2 horas"
+          "readyWhen": "Consigo escolher controles para o cenário e apontar onde proteger chaves e ações.",
+          "estimate": "45–90 minutos"
         },
         {
           "id": "e8-b5",
-          "code": "8.5",
-          "title": "Revisão, simulados e exame CCDV-F",
+          "code": "8.9",
+          "title": "Questões e simulados",
           "period": "",
-          "objective": "Usar as questões oficiais para calibrar o estilo e praticar com questões inéditas.",
+          "objective": "Fazer questões oficiais e usar bancos independentes para revisar por domínio.",
           "learn": "CertPrep v1.1 — dois simulados de 70 questões",
           "url": "https://certprep.pratechlabs.com/claude/ccdv-f/",
           "extraReadings": [
+            {
+              "learn": "Guia oficial · questões da seção 7",
+              "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+            },
             {
               "learn": "CCDV Prep",
               "url": "https://ccdvprep.org/"
@@ -499,17 +669,27 @@ window.ROADMAP = {
             {
               "id": "e8-b5-s1",
               "type": "task",
-              "text": "Fazer as questões da seção 7 do guia oficial de dezembro e anotar o motivo de cada erro."
+              "text": "Questões oficiais · Fazer a seção 7 do guia e justificar a resposta antes de ler o comentário."
             },
             {
               "id": "e8-b5-s2",
               "type": "task",
-              "text": "Fazer um CertPrep v1.1 inédito sem consulta, com até 120 minutos. Marcar os acertos por descarte e revisar junto com os erros."
+              "text": "CertPrep v1.1 · Fazer um simulado inédito de 70 questões em até 120 minutos. Revisar erros e acertos por descarte."
             },
             {
               "id": "e8-b5-s3",
               "type": "task",
-              "text": "Praticar os domínios mais fracos com CCDV Prep ou CertSafari. Variar os cenários com Matthew Purcell, Exam Prepper ou Tutorials Dojo."
+              "text": "CCDV Prep ou CertSafari · Fazer questões dos domínios em que errou mais ou respondeu com menos confiança."
+            },
+            {
+              "id": "e8-b5-s4",
+              "type": "task",
+              "text": "Matthew Purcell ou Exam Prepper · Variar os cenários com outro banco. No Exam Prepper, selecionar Anthropic e depois CCDV-F."
+            },
+            {
+              "id": "e8-b5-s5",
+              "type": "task",
+              "text": "Tutorials Dojo (opcional, pago) · Fazer questões por seção ou um simulado cronometrado e comparar a cobertura com o guia de dezembro."
             },
             {
               "id": "e8-b5-n1",
@@ -517,7 +697,7 @@ window.ROADMAP = {
               "text": "O portal de Matthew Purcell tem 53 questões. Em Exam Prepper, selecione Anthropic e depois CCDV-F. O Tutorials Dojo é pago. Compare a cobertura dos bancos externos com o guia de dezembro."
             }
           ],
-          "readyWhen": "Consigo justificar as alternativas, reconheço os erros que voltam a aparecer e tenho data de prova definida.",
+          "readyWhen": "Consigo justificar as respostas e sei quais tópicos ainda preciso revisar.",
           "estimate": "3–4 horas"
         }
       ]

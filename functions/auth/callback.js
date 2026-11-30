@@ -20,22 +20,35 @@ export async function onRequestGet({ request, env }) {
 
     const exchange = await remoteFetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'cloud-infra-roadmap' },
       body: new URLSearchParams({
         client_id: env.GITHUB_CLIENT_ID,
         client_secret: env.GITHUB_CLIENT_SECRET,
         redirect_uri: new URL('/auth/callback', request.url).href,
         code,
         code_verifier: pending.verifier
-      })
-    });
-    if (!exchange.ok) throw new HttpError(502, 'github_unavailable');
-    const token = (await exchange.json()).access_token;
+      }).toString()
+    }, 'github_token_unavailable');
+    const exchangeBody = await exchange.json().catch(() => null);
+    const oauthErrors = {
+      incorrect_client_credentials: 'github_client_rejected',
+      redirect_uri_mismatch: 'github_callback_mismatch',
+      bad_verification_code: 'github_code_expired',
+      unverified_user_email: 'github_email_unverified'
+    };
+    const githubError = exchangeBody?.error;
+    if (Object.hasOwn(oauthErrors, githubError)) {
+      throw new HttpError(400, oauthErrors[githubError]);
+    }
+    if (!exchange.ok || !exchangeBody) throw new HttpError(502, 'github_token_unavailable');
+    const token = exchangeBody.access_token;
     if (typeof token !== 'string' || !token) throw new HttpError(401, 'oauth_failed');
 
-    const response = await remoteFetch('https://api.github.com/user', { headers: githubHeaders(token) });
-    if (!response.ok) throw new HttpError(502, 'github_unavailable');
-    const user = await response.json();
+    const response = await remoteFetch('https://api.github.com/user', { headers: githubHeaders(token) }, 'github_account_unavailable');
+    if (response.status === 401) throw new HttpError(401, 'github_token_rejected');
+    if (!response.ok) throw new HttpError(502, 'github_account_unavailable');
+    const user = await response.json().catch(() => null);
+    if (!user) throw new HttpError(502, 'github_account_unavailable');
     if (String(user.id) !== String(env.OWNER_GITHUB_ID) || typeof user.login !== 'string') {
       throw new HttpError(403, 'owner_required');
     }
