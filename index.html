@@ -44,11 +44,17 @@
   </div>
 
   <p id="passkey-status" class="banner-inner" role="status" hidden></p>
+  <div id="passkey-link-panel" class="banner-inner" hidden>
+    <label for="passkey-link-value">Link de uso único</label>
+    <input id="passkey-link-value" type="text" readonly spellcheck="false" autocomplete="off">
+    <button id="passkey-link-copy" type="button" class="btn btn-ghost">Copiar link</button>
+  </div>
 
   <div id="edit-banner" class="edit-banner edit-banner--active" role="status" hidden>
     <div class="banner-inner">
       <p id="edit-message"></p>
       <button type="button" id="passkey-add" class="btn btn-ghost" hidden>Adicionar passkey</button>
+      <button type="button" id="passkey-link" class="btn btn-ghost" hidden>Vincular celular</button>
       <button type="button" id="edit-exit" class="btn btn-ghost" hidden>Sair do modo edição</button>
     </div>
   </div>
@@ -217,6 +223,6 @@
   <script src="data/roadmap.js?v=4.8.0"></script>
   <script src="data/progress.js?v=4.5.0"></script>
   <script src="script.js?v=4.8.0"></script>
-  <script src="passkey.js?v=2"></script>
+  <script src="passkey.js?v=3"></script>
 </body>
 </html>

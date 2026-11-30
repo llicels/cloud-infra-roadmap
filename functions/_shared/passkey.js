@@ -12,6 +12,11 @@ const RP_ID = 'cloud-infra-roadmap.alicelsdev.workers.dev';
 const ORIGIN = 'https://' + RP_ID;
 const CHALLENGE_COOKIE = '__Host-roadmap_passkey';
 const CHALLENGE_SECONDS = 300;
+const PAIRING_SECONDS = 600;
+const linkTable = 'CREATE TABLE IF NOT EXISTS roadmap_passkey_links (id TEXT PRIMARY KEY NOT NULL, session_id TEXT NOT NULL, expires_at INTEGER NOT NULL)';
+const activeLink = `SELECT 1 FROM roadmap_passkey_links AS link
+  JOIN roadmap_sessions AS session ON session.id = link.session_id
+  WHERE link.id = ? AND link.expires_at > ? AND session.expires_at > ? AND session.github_id = ?`;
 const schemas = [
   'CREATE TABLE IF NOT EXISTS roadmap_passkey (owner_id INTEGER PRIMARY KEY CHECK (owner_id = 1), credential TEXT NOT NULL, counter INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS roadmap_passkey_challenges (id TEXT PRIMARY KEY, operation TEXT NOT NULL, challenge TEXT NOT NULL, expires_at INTEGER NOT NULL)',
@@ -28,6 +33,30 @@ async function currentCredentials(db) {
     await db.batch(schemas.map(sql => db.prepare(sql)));
     return (await db.prepare(select).all()).results;
   }
+}
+
+async function createLink(env, session) {
+  const token = randomSecret();
+  const id = await digest(token);
+  await env.DB.batch([
+    env.DB.prepare(linkTable),
+    env.DB.prepare('DELETE FROM roadmap_passkey_links'),
+    env.DB.prepare('INSERT INTO roadmap_passkey_links (id, session_id, expires_at) VALUES (?, ?, ?)')
+      .bind(id, session.id, nowSeconds() + PAIRING_SECONDS)
+  ]);
+  return json({ url: ORIGIN + '/tracker/#pair-passkey=' + token });
+}
+
+async function pairingId(env, token) {
+  if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) {
+    throw new HttpError(403, 'passkey_link_invalid');
+  }
+  const id = await digest(token);
+  const now = nowSeconds();
+  await env.DB.prepare(linkTable).run();
+  const valid = await env.DB.prepare(activeLink).bind(id, now, now, String(env.OWNER_GITHUB_ID)).first();
+  if (!valid) throw new HttpError(403, 'passkey_link_invalid');
+  return id;
 }
 
 async function checkEnrollment(token, existing) {
@@ -82,12 +111,18 @@ export const passkey = guarded(async ({ request, env }) => {
   const db = env.DB;
   const adding = action === 'add-options' || action === 'add-verify';
   const registering = action === 'register-options' || action === 'register-verify';
-  if (adding && !(await readSession(request, env))) throw new HttpError(403, 'owner_required');
+  const pairing = action === 'pair-options' || action === 'pair-verify';
+  if (adding || action === 'create-link') {
+    const session = await readSession(request, env);
+    if (!session) throw new HttpError(403, 'owner_required');
+    if (action === 'create-link') return createLink(env, session);
+  }
+  const linkId = pairing ? await pairingId(env, input.pairing) : null;
   const saved = await currentCredentials(db);
   if (registering) await checkEnrollment(input.enrollment, saved.length > 0);
-  const registrationOperation = adding ? 'add' : 'register';
+  const registrationOperation = pairing ? 'pair:' + linkId : adding ? 'add' : 'register';
 
-  if (action === 'register-options' || action === 'add-options') {
+  if (action === 'register-options' || action === 'add-options' || action === 'pair-options') {
     const options = await generateRegistrationOptions({
       rpName: 'Cloud & Infra Roadmap', rpID: RP_ID,
       userName: 'llicels', userDisplayName: 'Alice', userID: new TextEncoder().encode('roadmap-owner'),
@@ -98,7 +133,7 @@ export const passkey = guarded(async ({ request, env }) => {
     return beginChallenge(db, registrationOperation, options);
   }
 
-  if (action === 'register-verify' || action === 'add-verify') {
+  if (action === 'register-verify' || action === 'add-verify' || action === 'pair-verify') {
     const challenge = await consumeChallenge(request, db, registrationOperation);
     const registration = await verifyRegistrationResponse({
       response: input.credential, expectedChallenge: challenge, expectedOrigin: ORIGIN,
@@ -109,6 +144,16 @@ export const passkey = guarded(async ({ request, env }) => {
     }
     const { id, publicKey, counter, transports } = registration.registrationInfo.credential;
     const record = JSON.stringify({ id, publicKey: Array.from(publicKey), transports });
+    if (pairing) {
+      const now = nowSeconds();
+      const [created] = await db.batch([
+        db.prepare('INSERT OR IGNORE INTO roadmap_passkeys (id, credential, counter) SELECT ?, ?, ? WHERE EXISTS (' + activeLink + ')')
+          .bind(id, record, counter, linkId, now, now, String(env.OWNER_GITHUB_ID)),
+        db.prepare('DELETE FROM roadmap_passkey_links WHERE id = ?').bind(linkId)
+      ]);
+      if (created.meta.changes !== 1) throw new HttpError(403, 'passkey_link_invalid');
+      return sessionResponse(request, env);
+    }
     const created = adding
       ? await db.prepare('INSERT OR IGNORE INTO roadmap_passkeys (id, credential, counter) VALUES (?, ?, ?)')
         .bind(id, record, counter).run()
