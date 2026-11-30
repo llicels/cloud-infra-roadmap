@@ -1,8 +1,10 @@
-import { guarded, requireConfig, randomSecret, digest, pkceChallenge, nowSeconds,
+import { guarded, json, randomSecret, digest, pkceChallenge, nowSeconds,
   cookie, STATE_COOKIE, HttpError } from '../_shared/backend.js';
 
 export const onRequestGet = guarded(async ({ request, env }) => {
-  requireConfig(env, 'DB', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET', 'OWNER_GITHUB_ID');
+  const required = ['DB', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET', 'OWNER_GITHUB_ID'];
+  const missing = required.filter(name => !env[name] || (typeof env[name] === 'string' && !env[name].trim()));
+  if (missing.length) return json({ error: 'configuration_required', missing }, 503);
   if (request.headers.get('Sec-Fetch-Site') === 'cross-site') throw new HttpError(403, 'invalid_origin');
 
   const state = randomSecret();

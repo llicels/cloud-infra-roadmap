@@ -321,7 +321,7 @@ window.ROADMAP = {
       "number": 8,
       "title": "Anthropic: Claude Certified Developer – Foundations",
       "period": "Dezembro de 2026 · antes da AZ-900",
-      "objective": "Preparar a CCDV-F pelo guia vigente desde 7/12: 70 questões em 120 minutos, 60 pontuadas. Comece por integração, agentes e contexto, que somam 52% da prova. Se for fazer a prova até 6/12, use o guia anterior, indicado no primeiro bloco.",
+      "objective": "Estudar a teoria da CCDV-F e fazer simulados pelo guia vigente desde 7/12: 70 questões em 120 minutos, 60 pontuadas. Comece por integração, agentes e contexto, que somam 52% da prova. Se for fazer a prova até 6/12, use o guia anterior, indicado no primeiro bloco.",
       "blocks": [
         {
           "id": "e8-b1",
@@ -353,17 +353,17 @@ window.ROADMAP = {
             {
               "id": "e8-b1-s1",
               "type": "task",
-              "text": "Implementar uma chamada à Messages API e identificar os eventos de streaming, o stop_reason, a entrada de imagens e o uso da Files API."
+              "text": "Ler exemplos da Messages API e identificar a estrutura de uma chamada, os eventos de streaming, o stop_reason, a entrada de imagens e o papel da Files API."
             },
             {
               "id": "e8-b1-s2",
               "type": "task",
-              "text": "Comparar tempo real com processamento em lote. Decidir quando tratar rate limits, sobrecarga e timeouts com retry e quando corrigir a requisição. Fixar versões do modelo e do prompt no CI."
+              "text": "Comparar tempo real com processamento em lote. Decidir quando tratar rate limits, sobrecarga e timeouts com retry e quando corrigir a requisição. Explicar por que se fixam as versões do modelo e do prompt no CI."
             },
             {
               "id": "e8-b1-s3",
               "type": "task",
-              "text": "Comparar modelos por qualidade, latência e custo. Testar esforço de raciocínio, orçamento de tokens e posição dos pontos de cache."
+              "text": "Comparar modelos por qualidade, latência e custo. Revisar quando ajustar o esforço de raciocínio, o orçamento de tokens e a posição dos pontos de cache."
             }
           ],
           "readyWhen": "Consigo diagnosticar uma integração que interrompe o streaming cedo e justificar a escolha de modelo e cache.",
@@ -391,12 +391,12 @@ window.ROADMAP = {
             {
               "id": "e8-b2-s1",
               "type": "task",
-              "text": "Comparar workflow determinístico, loop próprio, Agent SDK e Managed Agents. Praticar término do loop, subagentes com contexto isolado e hooks para ações obrigatórias."
+              "text": "Comparar workflow determinístico, loop próprio, Agent SDK e Managed Agents. Explicar quando encerrar o loop, isolar o contexto de subagentes e usar hooks para ações obrigatórias."
             },
             {
               "id": "e8-b2-s2",
               "type": "task",
-              "text": "Criar uma ferramenta somente leitura com schema, erros tratáveis e resposta enxuta. Escolher entre ferramenta nativa, custom tool, Skill e MCP."
+              "text": "Reconhecer o papel do schema, do tratamento de erros e da resposta enxuta. Em cenários de prova, escolher entre ferramenta nativa, custom tool, Skill e MCP."
             },
             {
               "id": "e8-b2-s3",
@@ -420,20 +420,20 @@ window.ROADMAP = {
             {
               "id": "e8-b3-s1",
               "type": "task",
-              "text": "Em Python, montar um assistente que responda sobre documentos fictícios. Combinar uma ferramenta somente leitura com JSON validado e citações. Testar quando usar contexto completo, recuperar só trechos, podar ou compactar."
+              "text": "Comparar contexto completo, recuperação de trechos, poda e compactação. Explicar o papel de citações, JSON validado e ferramentas somente leitura em respostas fundamentadas em documentos."
             },
             {
               "id": "e8-b3-s2",
               "type": "task",
-              "text": "Simular timeout e desvio de schema. Usar traces para distinguir falha de integração, perda de contexto e resposta inválida."
+              "text": "Ler cenários de timeout e desvio de schema. Identificar nos exemplos de traces se o problema é de integração, perda de contexto ou resposta inválida."
             },
             {
               "id": "e8-b3-s3",
               "type": "task",
-              "text": "Criar um conjunto de referência rotulado, calibrar um avaliador LLM com exemplos humanos e rodar regressão antes de trocar o prompt ou o modelo."
+              "text": "Explicar para que servem um conjunto de referência rotulado, a calibração de um avaliador LLM com exemplos humanos e os testes de regressão ao trocar o prompt ou o modelo."
             }
           ],
-          "readyWhen": "Consigo reproduzir uma falha, medir a correção e explicar o que entra no contexto.",
+          "readyWhen": "Consigo identificar a causa provável em um cenário, escolher como avaliar a correção e explicar o que incluir no contexto.",
           "estimate": "2–3 horas"
         },
         {
@@ -459,7 +459,7 @@ window.ROADMAP = {
             {
               "id": "e8-b4-s2",
               "type": "task",
-              "text": "Definir permissões mínimas, validações determinísticas e aprovação humana para ações destrutivas. Explicar como lidar com instruções vindas de documentos e separar chaves por ambiente."
+              "text": "Reconhecer quando usar permissões mínimas, validações determinísticas e aprovação humana para ações destrutivas. Explicar como lidar com instruções vindas de documentos e separar chaves por ambiente."
             }
           ],
           "readyWhen": "Consigo propor uma extensão do Claude Code e indicar onde aplicar cada controle de segurança.",
