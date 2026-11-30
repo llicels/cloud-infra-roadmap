@@ -44,7 +44,29 @@ const readProgress = guarded(async ({ env }) => {
   return json(JSON.parse(row.payload));
 });
 
+const importUntil = Date.parse('2026-11-30T13:18:24.770142+00:00');
+const importPublicKey = 'MCowBQYDK2VwAyEAIQ0QbJ+Sjm7RR7K980wgL8c3SkAsJlkyIc1dgZRok6g=';
+
+const receiveProgress = guarded(async ({ request, env }) => {
+  if (Date.now() >= importUntil) throw new HttpError(404, 'not_found');
+  requireConfig(env, 'DB');
+  const signature = request.headers.get('X-Roadmap-Signature') ?? '';
+  if (!/^[A-Za-z0-9+/]{86}==$/.test(signature)) throw new HttpError(403, 'invalid_signature');
+  const value = validateProgress(await limitedJson(request));
+  const payload = JSON.stringify(value);
+  const key = await crypto.subtle.importKey('spki', Uint8Array.from(atob(importPublicKey), c => c.charCodeAt(0)), 'Ed25519', false, ['verify']);
+  if (!(await crypto.subtle.verify('Ed25519', key, Uint8Array.from(atob(signature), c => c.charCodeAt(0)), new TextEncoder().encode(payload)))) {
+    throw new HttpError(403, 'invalid_signature');
+  }
+  await env.DB.batch([
+    ...initialStatements.map(sql => env.DB.prepare(sql)),
+    env.DB.prepare('INSERT INTO roadmap_progress (id, payload) VALUES (1, ?) ON CONFLICT(id) DO NOTHING').bind(payload)
+  ]);
+  return json({ ok: true });
+});
+
 const routes = new Map([
+  ['/api/import-progress', { POST: receiveProgress }],
   ['/auth/login', { GET: login }],
   ['/auth/callback', { GET: callback }],
   ['/auth/logout', { POST: logout }],
