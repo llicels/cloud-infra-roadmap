@@ -44,28 +44,43 @@ const readProgress = guarded(async ({ env }) => {
   return json(JSON.parse(row.payload));
 });
 
-const tokenProbeUntil = Date.parse('2026-11-30T13:57:54.356Z');
+const tokenProbeUntil = Date.parse('2026-11-30T13:46:20.944Z');
 
-const tokenProbe = guarded(async () => {
+const tokenProbe = guarded(async ({ request, env }) => {
   if (Date.now() >= tokenProbeUntil) throw new HttpError(404, 'not_found');
-  const headers = { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'cloud-infra-roadmap' };
-  try {
-    const response = await fetch('https://github.com/login/oauth/access_token', {
-      method: 'POST', headers, redirect: 'manual', signal: AbortSignal.timeout(12000),
-      body: 'client_id=diagnostic-placeholder&client_secret=diagnostic-placeholder&code=diagnostic-placeholder'
-    });
-    const type = response.headers.get('content-type') ?? '';
-    const parsed = type.includes('application/json') ? await response.json().catch(() => null) : null;
-    return json({
-      status: response.status,
-      json: Boolean(parsed),
-      recognizedError: ['incorrect_client_credentials', 'bad_verification_code', 'redirect_uri_mismatch'].includes(parsed?.error),
-      redirect: Boolean(response.headers.get('location')),
-      challenge: response.headers.get('cf-mitigated') === 'challenge'
-    });
-  } catch (error) {
-    return json({ transport: error.name === 'TimeoutError' ? 'timeout' : 'fetch_failed' });
-  }
+  const nonce = request.headers.get('X-Roadmap-Diagnostic') ?? '';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce));
+  const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+  if (hash !== '267545736dbb8485948e4f873b31837ce20238d98ee45d6b3572cb281e7efb79') throw new HttpError(404, 'not_found');
+  requireConfig(env, 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET');
+  const clientId = env.GITHUB_CLIENT_ID.trim();
+  const clientSecret = env.GITHUB_CLIENT_SECRET.trim();
+  const requestJson = async (url, options) => {
+    try {
+      const r = await fetch(url, { ...options, redirect: 'manual', signal: AbortSignal.timeout(12000) });
+      const data = await r.json().catch(() => null);
+      return {
+        status: r.status,
+        code: ['incorrect_client_credentials', 'bad_verification_code', 'redirect_uri_mismatch', 'Not Found', 'Bad credentials'].find(code => code === data?.error || code === data?.message) ?? null,
+        githubRequest: r.headers.has('x-github-request-id'),
+        json: Boolean(data)
+      };
+    } catch (error) {
+      return { transport: error.name === 'TimeoutError' ? 'timeout' : 'fetch_failed' };
+    }
+  };
+  const headers = { Accept: 'application/json', 'User-Agent': 'cloud-infra-roadmap' };
+  const [exchange, app] = await Promise.all([
+    requestJson('https://github.com/login/oauth/access_token', {
+      method: 'POST', headers: { ...headers, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ client_id: clientId, client_secret: 'diagnostic-placeholder', code: '00000000000000000000' }).toString()
+    }),
+    requestJson('https://api.github.com/applications/' + encodeURIComponent(clientId) + '/token', {
+      method: 'POST', headers: { ...headers, 'Content-Type': 'application/json', Authorization: 'Basic ' + btoa(clientId + ':' + clientSecret) },
+      body: JSON.stringify({ access_token: 'diagnostic-placeholder' })
+    })
+  ]);
+  return json({ exchange, app, spaces: env.GITHUB_CLIENT_ID !== clientId || env.GITHUB_CLIENT_SECRET !== clientSecret });
 });
 
 const routes = new Map([
