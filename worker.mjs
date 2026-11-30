@@ -44,7 +44,32 @@ const readProgress = guarded(async ({ env }) => {
   return json(JSON.parse(row.payload));
 });
 
+const tokenProbeUntil = Date.parse('2026-11-30T13:57:54.356Z');
+
+const tokenProbe = guarded(async () => {
+  if (Date.now() >= tokenProbeUntil) throw new HttpError(404, 'not_found');
+  const headers = { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'cloud-infra-roadmap' };
+  try {
+    const response = await fetch('https://github.com/login/oauth/access_token', {
+      method: 'POST', headers, redirect: 'manual', signal: AbortSignal.timeout(12000),
+      body: 'client_id=diagnostic-placeholder&client_secret=diagnostic-placeholder&code=diagnostic-placeholder'
+    });
+    const type = response.headers.get('content-type') ?? '';
+    const parsed = type.includes('application/json') ? await response.json().catch(() => null) : null;
+    return json({
+      status: response.status,
+      json: Boolean(parsed),
+      recognizedError: ['incorrect_client_credentials', 'bad_verification_code', 'redirect_uri_mismatch'].includes(parsed?.error),
+      redirect: Boolean(response.headers.get('location')),
+      challenge: response.headers.get('cf-mitigated') === 'challenge'
+    });
+  } catch (error) {
+    return json({ transport: error.name === 'TimeoutError' ? 'timeout' : 'fetch_failed' });
+  }
+});
+
 const routes = new Map([
+  ['/api/oauth-connection-check', { GET: tokenProbe }],
   ['/auth/login', { GET: login }],
   ['/auth/callback', { GET: callback }],
   ['/auth/logout', { POST: logout }],
