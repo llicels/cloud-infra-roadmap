@@ -1,0 +1,13 @@
+name = "cloud-infra-roadmap"
+compatibility_date = "2026-05-03"
+pages_build_output_dir = "dist"
+
+[vars]
+OWNER_GITHUB_ID = "106888210"
+
+# Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in Pages production bindings.
+[[d1_databases]]
+binding = "DB"
+database_name = "cloud-infra-roadmap"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

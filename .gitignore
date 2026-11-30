@@ -12,3 +12,13 @@ node_modules/
 
 # Segredo local do dono (token de edição em texto claro)
 owner.secret
+
+.dev.vars
+.dev.vars.*
+.env*
+.wrangler/
+dist/
+wrangler.toml
+
+node_modules/
+node_modules

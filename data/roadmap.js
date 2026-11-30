@@ -319,96 +319,190 @@ window.ROADMAP = {
     {
       "id": "etapa-5",
       "number": 5,
-      "title": "Dezembro e janeiro: Azure",
+      "title": "Azure: AZ-900 e conceitos da AZ-104",
       "period": "16/12/2026 – 31/01/2027",
-      "objective": "Conectar redes, containers e identidade com o ambiente cloud que você usa no trabalho.",
+      "objective": "Siga os episódios indicados da playlist do Adam Marczak e complete cada tema com o Microsoft Learn. A AZ-900 é a meta para janeiro de 2027, com opção no fim de dezembro de 2026. As leituras da AZ-104 aprofundam os conceitos de administração.",
       "blocks": [
         {
           "id": "e5-b1",
           "code": "5.1",
-          "title": "Azure base",
+          "title": "Conceitos de nuvem e arquitetura",
           "period": "16–20/12/2026",
-          "objective": "Entender resource group, resource, subscription e region.",
-          "learn": "Microsoft Learn — AZ-104 prerequisites.",
-          "url": "https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/",
+          "objective": "Revisar conceitos de nuvem (25–30% da AZ-900) e começar a parte de arquitetura e serviços (35–40%).",
+          "learn": "Computação em nuvem e responsabilidade compartilhada",
+          "url": "https://learn.microsoft.com/pt-br/training/modules/describe-cloud-compute/",
+          "adminStudy": {
+            "learn": "Microsoft Learn — Pré-requisitos para administradores",
+            "url": "https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/",
+            "focus": "Leia os módulos iniciais. Revise como o Azure organiza os recursos e como selecionar a assinatura no portal e na CLI."
+          },
           "steps": [
-            { "id": "e5-b1-s1", "type": "task", "text": "Realizar os módulos iniciais." },
-            { "id": "e5-b1-s2", "type": "task", "text": "Explorar o portal e o Cloud Shell." }
+            { "id": "e5-b1-s1", "type": "task", "text": "AZ-900 · A partir dos episódios, revisar modelos de nuvem e de serviço, consumo, disponibilidade e escala. Completar com responsabilidade compartilhada e o conceito de serverless." },
+            { "id": "e5-b1-s3", "type": "task", "text": "AZ-900 · Depois dos eps. 7–8, revisar regiões, zonas e pares de regiões. Completar com regiões soberanas e a hierarquia de grupos de gerenciamento, assinaturas, grupos de recursos e recursos." },
+            { "id": "e5-b1-s4", "type": "task", "text": "Conceitos AZ-104 · Explicar como o Azure organiza os recursos e para que servem o portal, o Cloud Shell e a seleção da assinatura na CLI." }
           ],
-          "readyWhen": "Consigo explicar a hierarquia básica do Azure.",
-          "estimate": "60–90 minutos"
+          "readyWhen": "Consigo explicar quem gerencia o quê em IaaS, PaaS e SaaS e localizar um recurso na hierarquia do Azure.",
+          "estimate": "1,5–2 horas",
+          "videoStudy": {
+            "focus": "Eps. 1–8 · Nuvem, modelos de serviço, regiões e organização de recursos.",
+            "learn": "Abrir a playlist do Adam Marczak",
+            "url": "https://www.youtube.com/playlist?list=PLGjZwEtPN7j-Q59JYso3L4_yoCjj2syrM"
+          },
+          "extraReadings": [
+            {
+              "learn": "Regiões e hierarquia do Azure",
+              "url": "https://learn.microsoft.com/pt-br/training/modules/describe-core-architectural-components-of-azure/"
+            }
+          ]
         },
         {
           "id": "e5-b2",
           "code": "5.2",
-          "title": "Compute",
+          "title": "Computação e hospedagem",
           "period": "21–28/12/2026",
-          "objective": "Entender VM, App Service e containers.",
-          "learn": "Microsoft Learn — Manage Azure compute resources.",
-          "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-compute-resources/",
+          "objective": "Escolher um serviço de computação a partir do que a aplicação precisa.",
+          "learn": "Serviços de computação do Azure",
+          "url": "https://learn.microsoft.com/pt-br/training/modules/describe-azure-compute-networking-services/",
+          "adminStudy": {
+            "learn": "Microsoft Learn — Implantar e gerenciar computação",
+            "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-compute-resources/",
+            "focus": "Estude os módulos de VMs Linux, App Service e contêineres. Veja discos, rede e escala de VMs, planos e slots do App Service e a finalidade dos templates ARM."
+          },
           "steps": [
-            { "id": "e5-b2-s1", "type": "task", "text": "Seguir o learning path até completar os exercícios principais." }
+            { "id": "e5-b2-s2", "type": "task", "text": "AZ-900 · Depois do ep. 9, comparar VMs, App Service, contêineres e Functions. Revisar os recursos de uma VM, conjuntos de disponibilidade, escala e Azure Virtual Desktop." },
+            { "id": "e5-b2-s4", "type": "task", "text": "Conceitos AZ-104 · Explicar o papel dos discos, da rede e da escala de VMs. Distinguir planos e slots do App Service e descrever o que um template ARM representa." }
           ],
-          "readyWhen": "Consigo escolher uma opção de compute para 3 cenários simples.",
-          "estimate": "2 horas"
-        },
-        {
-          "id": "e5-b3",
-          "code": "5.3",
-          "title": "Storage",
-          "period": "29/12/2026–05/01/2027",
-          "objective": "Entender Blob, Files, tiers e redundância.",
-          "learn": "Microsoft Learn — Manage Azure Storage.",
-          "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-storage/",
-          "steps": [
-            { "id": "e5-b3-s1", "type": "task", "text": "Realizar os módulos de Storage Account e Blob." },
-            { "id": "e5-b3-s2", "type": "task", "text": "Completar os exercícios associados." }
-          ],
-          "readyWhen": "Consigo diferenciar Blob e Files e explicar tier/redundância.",
-          "estimate": "2 horas"
+          "readyWhen": "Consigo justificar onde hospedaria uma API Flask, um job acionado por evento e um serviço que precisa de acesso ao sistema operacional.",
+          "estimate": "1,5–2 horas",
+          "videoStudy": {
+            "focus": "Ep. 9 · VMs, App Service, Functions e contêineres. Retome serverless no ep. 17 quando chegar a ele."
+          }
         },
         {
           "id": "e5-b4",
-          "code": "5.4",
-          "title": "Networking",
-          "period": "06–15/01/2027",
-          "objective": "Levar networking para Azure.",
-          "learn": "Microsoft Learn — Manage virtual networking.",
-          "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-virtual-networks/",
+          "code": "5.3",
+          "title": "Redes virtuais",
+          "period": "29/12/2026–05/01/2027",
+          "objective": "Entender o endereçamento e os controles de tráfego no Azure.",
+          "learn": "Serviços de rede do Azure",
+          "url": "https://learn.microsoft.com/pt-br/training/modules/describe-azure-networking-services/",
+          "adminStudy": {
+            "learn": "Microsoft Learn — Configurar e gerenciar redes virtuais",
+            "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-virtual-networks/",
+            "focus": "Estude VNet, sub-redes, endereçamento CIDR, IPs privados e públicos e NSGs. Use peering e tabelas de rotas para explicar o caminho do tráfego."
+          },
           "steps": [
-            { "id": "e5-b4-s1", "type": "task", "text": "Seguir os módulos de VNet, subnet, IP e NSG." },
-            { "id": "e5-b4-s2", "type": "task", "text": "Realizar os exercícios." }
+            { "id": "e5-b4-s1", "type": "task", "text": "AZ-900 · Depois do ep. 10, revisar VNet e VPN Gateway. Completar com sub-redes, peering, Azure DNS, ExpressRoute e endpoints públicos e privados." },
+            { "id": "e5-b4-s4", "type": "task", "text": "Conceitos AZ-104 · Explicar como CIDR, sub-redes, IPs, NSGs e tabelas de rotas afetam o caminho do tráfego em uma VNet." }
           ],
-          "readyWhen": "Consigo desenhar uma VNet com subnets e explicar o NSG.",
-          "estimate": "2–3 horas"
+          "readyWhen": "Consigo explicar como a VNet se divide em sub-redes, dizer o que o NSG permite e escolher entre peering, VPN e ExpressRoute em cenários simples.",
+          "estimate": "1,5–2 horas",
+          "videoStudy": {
+            "focus": "Ep. 10 · VNet e VPN Gateway. Veja NSGs e tabelas de rotas nos eps. 21–22 para a revisão conceitual da AZ-104."
+          }
         },
         {
-          "id": "e5-b5",
-          "code": "5.5",
-          "title": "Identity",
-          "period": "16–23/01/2027",
-          "objective": "Entender Entra ID e RBAC.",
-          "learn": "Microsoft Learn — Manage identities and governance.",
-          "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-identities-governance/",
+          "id": "e5-b3",
+          "code": "5.4",
+          "title": "Storage",
+          "period": "06–11/01/2027",
+          "objective": "Escolher o tipo de armazenamento, a redundância e o nível de acesso conforme o uso.",
+          "learn": "Serviços de armazenamento do Azure",
+          "url": "https://learn.microsoft.com/pt-br/training/modules/describe-azure-storage-services/",
+          "adminStudy": {
+            "learn": "Microsoft Learn — Implementar e gerenciar o armazenamento",
+            "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-storage/",
+            "focus": "Estude os módulos de contas de armazenamento e Blob. Revise Azure Files, o acesso por Entra ID ou SAS, firewall, ciclo de vida, versionamento e exclusão reversível."
+          },
           "steps": [
-            { "id": "e5-b5-s1", "type": "task", "text": "Realizar os módulos de Entra ID, RBAC e governance." }
+            { "id": "e5-b3-s1", "type": "task", "text": "AZ-900 · Depois do ep. 11, revisar Blob, Files, Queues, Tables, Disks e níveis de acesso. Completar com LRS, ZRS, GRS e GZRS e quando usar AzCopy, Storage Explorer, File Sync, Azure Migrate e Data Box." },
+            { "id": "e5-b3-s4", "type": "task", "text": "Conceitos AZ-104 · Comparar acesso por Entra ID e SAS. Explicar quando usaria firewall, ciclo de vida, versionamento ou exclusão reversível." }
           ],
-          "readyWhen": "Consigo explicar autenticação × autorização e RBAC.",
-          "estimate": "2 horas"
+          "readyWhen": "Consigo escolher Blob ou Files para um cenário, justificar a redundância e explicar o que o SAS permite.",
+          "estimate": "1,5–2 horas",
+          "videoStudy": {
+            "focus": "Ep. 11 · Tipos de armazenamento e camadas de acesso."
+          }
         },
         {
           "id": "e5-b6",
-          "code": "5.6",
-          "title": "Monitoramento",
-          "period": "24–31/01/2027",
-          "objective": "Entender monitoramento e logs.",
-          "learn": "Microsoft Learn — Monitor and back up Azure resources.",
-          "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-monitor-backup-resources/",
+          "code": "5.5",
+          "title": "Ferramentas e monitoramento",
+          "period": "12–17/01/2027",
+          "objective": "Distinguir ferramentas de administração, investigar a origem de falhas e entender o papel do backup.",
+          "learn": "Ferramentas de gerenciamento e implantação",
+          "url": "https://learn.microsoft.com/pt-br/training/modules/describe-features-tools-manage-deploy-azure-resources/",
+          "adminStudy": {
+            "learn": "Microsoft Learn — Monitorar recursos e fazer backup",
+            "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-monitor-backup-resources/",
+            "focus": "Leia os módulos de Azure Monitor e Log Analytics. Estude configurações de diagnóstico, consultas KQL, regras de alerta e o fluxo de backup e restauração."
+          },
           "steps": [
-            { "id": "e5-b6-s1", "type": "task", "text": "Realizar os módulos de Azure Monitor e Log Analytics." }
+            { "id": "e5-b6-s2", "type": "task", "text": "AZ-900 · Depois dos eps. 19–20, revisar o papel de portal, CLI, PowerShell, Cloud Shell e Advisor. Completar com Azure Arc, IaC e templates ARM e distinguir Service Health de Azure Monitor, Log Analytics, alertas e Application Insights." },
+            { "id": "e5-b6-s4", "type": "task", "text": "Conceitos AZ-104 · Distinguir configurações de diagnóstico, consultas KQL e regras de alerta. Explicar em que situação usaria backup e restauração." }
           ],
-          "readyWhen": "Consigo dizer que dado procuraria em logs vs métricas.",
-          "estimate": "1,5–2 horas"
+          "readyWhen": "Consigo decidir se começo por métricas, logs ou Service Health e explicar o que eu recuperaria de um backup.",
+          "estimate": "1,5–2 horas",
+          "videoStudy": {
+            "focus": "Eps. 19–20 · Portal, CLI, PowerShell, Cloud Shell e Azure Advisor."
+          },
+          "extraReadings": [
+            {
+              "learn": "Ferramentas de monitoramento",
+              "url": "https://learn.microsoft.com/pt-br/training/modules/describe-monitoring-tools-azure/"
+            }
+          ]
+        },
+        {
+          "id": "e5-b5",
+          "code": "5.6",
+          "title": "Identidade, segurança e governança",
+          "period": "18–22/01/2027",
+          "objective": "Entender identidade e segurança e revisar custos e governança. Governança e gerenciamento somam 30–35% da AZ-900, incluindo as ferramentas do bloco anterior.",
+          "learn": "Identidade, acesso e segurança",
+          "url": "https://learn.microsoft.com/pt-br/training/modules/describe-azure-identity-access-security/",
+          "adminStudy": {
+            "learn": "Microsoft Learn — Gerenciar identidades e governança",
+            "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-identities-governance/",
+            "focus": "Leia os módulos de Entra ID, RBAC e governança. Revise usuários e grupos, atribuição e herança de papéis por escopo e avaliação de conformidade por Policy."
+          },
+          "steps": [
+            { "id": "e5-b5-s1", "type": "task", "text": "AZ-900 · Retomar autenticação, autorização, MFA e RBAC. Nos vídeos, Azure AD é o nome antigo do Entra ID e Azure Security Center é o nome antigo do Defender for Cloud. Completar com Entra Domain Services, SSO, acesso sem senha, identidades externas, Acesso Condicional, Zero Trust e defesa em profundidade." },
+            { "id": "e5-b5-s2", "type": "task", "text": "AZ-900 · Revisar tags, Policy, locks, calculadora de preços e Cost Management com os vídeos. Completar com Microsoft Purview e diferenciar as ferramentas de governança, estimativa e acompanhamento de custos." },
+            { "id": "e5-b5-s4", "type": "task", "text": "Conceitos AZ-104 · Explicar como usuários e grupos recebem permissões por meio do RBAC e como a herança de escopo afeta o acesso. Diferenciar RBAC, Policy e locks." }
+          ],
+          "readyWhen": "Consigo explicar por que RBAC, Policy e locks resolvem problemas diferentes e identificar ferramentas de custo e implantação.",
+          "estimate": "2–3 horas",
+          "videoStudy": {
+            "focus": "Eps. 25–26, 28–31 e 35–37 · Identidade, segurança, RBAC, governança e custos."
+          },
+          "extraReadings": [
+            {
+              "learn": "Governança e conformidade",
+              "url": "https://learn.microsoft.com/pt-br/training/modules/describe-features-tools-azure-for-governance-compliance/"
+            },
+            {
+              "learn": "Gerenciamento de custos",
+              "url": "https://learn.microsoft.com/pt-br/training/modules/describe-cost-management-azure/"
+            }
+          ]
+        },
+        {
+          "id": "e5-b7",
+          "code": "5.7",
+          "title": "Revisão, simulado e exame AZ-900",
+          "period": "23–31/01/2027 · opção no fim de dezembro",
+          "objective": "Use o simulado para decidir a data da prova. Se quiser tentar em dezembro, antecipe os vídeos e as leituras da AZ-900 dos blocos com data de janeiro.",
+          "learn": "Microsoft Learn — avaliação prática, ambiente do exame e agendamento",
+          "url": "https://learn.microsoft.com/pt-br/credentials/certifications/azure-fundamentals/",
+          "steps": [
+            { "id": "e5-b7-n1", "type": "note", "text": "Se o tempo apertar, deixe os eps. 12–16 e 32–33 para depois e priorize os episódios e complementos indicados nos blocos." },
+            { "id": "e5-b7-s1", "type": "task", "text": "Fazer a Avaliação de Prática oficial sem consulta e anotar os erros por domínio: conceitos de nuvem, arquitetura e serviços, gerenciamento e governança." },
+            { "id": "e5-b7-s2", "type": "task", "text": "Revisar os erros pelo guia oficial, testar a interface no ambiente virtual do exame e repetir a avaliação. Usar 80% em duas tentativas e conseguir justificar as respostas como meta pessoal de prontidão." },
+            { "id": "e5-b7-s3", "type": "task", "text": "Com a revisão concluída, escolher a janela da prova e conferir idioma, preço e vagas disponíveis na página oficial da certificação." }
+          ],
+          "readyWhen": "Consigo explicar meus erros e decidir, com base nos simulados, se tento no fim de dezembro ou na última semana de janeiro.",
+          "estimate": "2–3 horas de preparação"
         }
       ]
     },
@@ -562,6 +656,10 @@ window.ROADMAP = {
     { "name": "GNS3 Docs", "url": "https://docs.gns3.com/" },
     { "name": "Docker Get Started", "url": "https://docs.docker.com/get-started/" },
     { "name": "Kubernetes Basics", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/" },
+    { "name": "AZ-900 — playlist do Adam Marczak", "url": "https://www.youtube.com/playlist?list=PLGjZwEtPN7j-Q59JYso3L4_yoCjj2syrM" },
+    { "name": "AZ-900 — guia oficial da prova", "url": "https://learn.microsoft.com/pt-br/credentials/certifications/resources/study-guides/az-900" },
+    { "name": "AZ-900 — simulados e agendamento", "url": "https://learn.microsoft.com/pt-br/credentials/certifications/azure-fundamentals/" },
+    { "name": "AZ-104 — guia oficial", "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104" },
     { "name": "Azure Networking", "url": "https://learn.microsoft.com/pt-br/training/paths/az-104-manage-virtual-networks/" },
     { "name": "Terraform Azure", "url": "https://developer.hashicorp.com/terraform/tutorials/azure-get-started" },
     { "name": "GitHub Actions", "url": "https://docs.github.com/pt/actions/get-started/quickstart" }
@@ -569,18 +667,18 @@ window.ROADMAP = {
   checkpoint: {
     "intro": "Não precisa marcar tudo como 'domino'. A meta é terminar março com uma base que você consegue demonstrar.",
     "items": [
-      { "id": "ckpt-01", "area": "Linux", "text": "CLI, usuários, permissões, processos, serviços e logs." },
-      { "id": "ckpt-02", "area": "Redes", "text": "TCP/IP, DNS, portas, IP/subnetting e troubleshooting." },
-      { "id": "ckpt-03", "area": "Packet Tracer", "text": "rede pequena funcional + troubleshooting." },
-      { "id": "ckpt-04", "area": "GNS3", "text": "instalação + topologia simples." },
-      { "id": "ckpt-05", "area": "Docker", "text": "imagem, container, Dockerfile e Compose." },
-      { "id": "ckpt-06", "area": "Kubernetes", "text": "Pod, Deployment, Service + deploy/scale/update." },
-      { "id": "ckpt-07", "area": "Azure", "text": "compute, storage, VNet, NSG, Entra ID, RBAC e Monitor." },
-      { "id": "ckpt-08", "area": "Terraform/OpenTofu", "text": "variables, outputs, state e ciclo básico." },
-      { "id": "ckpt-09", "area": "GitHub Actions", "text": "workflow básico." },
-      { "id": "ckpt-10", "area": "Observabilidade", "text": "logs, métricas e KQL." },
-      { "id": "ckpt-11", "area": "Projeto final", "text": "projeto documentado." }
+      { "id": "ckpt-01", "stage": 1, "area": "Linux", "text": "CLI, usuários, permissões, processos, serviços e logs." },
+      { "id": "ckpt-02", "stage": 2, "area": "Redes", "text": "TCP/IP, DNS, portas, IP/subnetting e troubleshooting." },
+      { "id": "ckpt-03", "stage": 2, "area": "Packet Tracer", "text": "rede pequena funcional + troubleshooting." },
+      { "id": "ckpt-04", "stage": 3, "area": "GNS3", "text": "instalação + topologia simples." },
+      { "id": "ckpt-05", "stage": 4, "area": "Docker", "text": "imagem, container, Dockerfile e Compose." },
+      { "id": "ckpt-06", "stage": 4, "area": "Kubernetes", "text": "Pod, Deployment, Service + deploy/scale/update." },
+      { "id": "ckpt-07", "stage": 5, "area": "Azure", "text": "compute, storage, VNet, NSG, Entra ID, RBAC e Monitor." },
+      { "id": "ckpt-08", "stage": 6, "area": "Terraform/OpenTofu", "text": "variables, outputs, state e ciclo básico." },
+      { "id": "ckpt-09", "stage": 6, "area": "GitHub Actions", "text": "workflow básico." },
+      { "id": "ckpt-10", "stage": 7, "area": "Observabilidade", "text": "logs, métricas e KQL." },
+      { "id": "ckpt-11", "stage": 7, "area": "Projeto final", "text": "projeto documentado." }
     ],
-    "certification": "Depois do roadmap, você pode olhar para a AZ-104 usando o Study Guide oficial como checklist de cobertura. A certificação não é o critério de sucesso deste plano."
+    "certification": "A meta de certificação é a AZ-900 na etapa de Azure. As leituras da AZ-104 aprofundam os conceitos de administração abordados nessa etapa."
   }
 };
