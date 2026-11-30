@@ -10,6 +10,7 @@ const files = [
   'index.html',
   'style.css',
   'script.js',
+  'passkey.js',
   '_headers',
   'favicon.png',
   'data/roadmap.js',

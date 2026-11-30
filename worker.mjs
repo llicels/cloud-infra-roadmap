@@ -1,4 +1,5 @@
 import schema from './migrations/0001_roadmap.sql';
+import { passkey } from './functions/_shared/passkey.js';
 import { HttpError, guarded, json, limitedJson, methodNotAllowed, requireConfig, validateProgress } from './functions/_shared/backend.js';
 import { onRequestGet as login } from './functions/auth/login.js';
 import { onRequestGet as callback } from './functions/auth/callback.js';
@@ -46,6 +47,7 @@ const readProgress = guarded(async ({ env }) => {
 
 const routes = new Map([
   ['/auth/login', { GET: login }],
+  ['/auth/passkey', { POST: passkey }],
   ['/auth/callback', { GET: callback }],
   ['/auth/logout', { POST: logout }],
   ['/api/session', { GET: session }],

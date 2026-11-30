@@ -25,6 +25,7 @@
       <div class="topbar-actions">
         <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
         <button id="login-btn" class="btn btn-ghost" type="button" hidden>Entrar com GitHub</button>
+        <button id="passkey-login" class="btn btn-ghost" type="button" hidden>Entrar com passkey</button>
         <button id="share-btn" class="btn btn-ghost btn-share" type="button" hidden>Compartilhar</button>
         <button id="menu-btn" class="btn btn-icon" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Abrir menu de navegação">
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
@@ -41,6 +42,8 @@
       <button type="button" id="share-exit" class="btn btn-ghost">Sair e ver meu progresso</button>
     </div>
   </div>
+
+  <p id="passkey-status" class="banner-inner" role="status" hidden></p>
 
   <div id="edit-banner" class="edit-banner edit-banner--active" role="status" hidden>
     <div class="banner-inner">
@@ -213,5 +216,6 @@
   <script src="data/roadmap.js?v=4.8.0"></script>
   <script src="data/progress.js?v=4.5.0"></script>
   <script src="script.js?v=4.8.0"></script>
+  <script src="passkey.js?v=1"></script>
 </body>
 </html>

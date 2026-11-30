@@ -10,5 +10,8 @@
   },
   "devDependencies": {
     "jsdom": "^24.1.0"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^14.1.0"
   }
 }
