@@ -29,3 +29,8 @@ for (const file of files.filter(file => file !== '_headers')) {
   fs.copyFileSync(path.join(root, file), destination);
 }
 console.log(`Public site assets copied to ${path.relative(root, out)} (${files.length} files).`);
+
+// Workers Builds uses the default Wrangler command after this build step.
+if (process.env.WORKERS_CI === '1') {
+  fs.copyFileSync(path.join(root, 'wrangler.worker.jsonc'), path.join(root, 'wrangler.jsonc'));
+}

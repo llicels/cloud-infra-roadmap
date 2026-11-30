@@ -23,3 +23,17 @@ Para rodar as funções localmente, copie `wrangler.example.toml` para `wrangler
 Transfira o progresso da API de origem diretamente ao D1 de produção antes de divulgar o novo endereço. Guarde o JSON em `roadmap_progress` com `id = 1`. Compare a resposta de `/api/progress` entre as origens antes de apontar o endereço antigo para o novo.
 
 O `deploy.sh` é a opção de publicação com Wrangler quando o projeto já existe, a conta está autenticada e há um `wrangler.toml` local com o ID do D1 real. As credenciais do GitHub ficam nos bindings de produção.
+
+## Cloudflare Workers
+
+Para usar um projeto Workers já conectado a este repositório, selecione a branch
+`cloudflare-pages`, com `npm run build` e `npx wrangler deploy`. O build
+usa o arquivo de configuração do Worker quando executado pelo Workers Builds.
+Para testar a publicação localmente, rode `npm run build` seguido de
+`npx wrangler deploy --config wrangler.worker.jsonc --dry-run`.
+
+O Wrangler pode provisionar o D1 na primeira publicação. Abra o banco
+`cloud-infra-roadmap` vinculado como `DB` e aplique
+`migrations/0001_roadmap.sql` antes de importar o estado de origem. Use a URL
+pública do Worker para registrar o callback `/auth/callback`. Configure
+`GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` nos bindings de produção.

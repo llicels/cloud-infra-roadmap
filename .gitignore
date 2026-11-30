@@ -22,3 +22,4 @@ wrangler.toml
 
 node_modules/
 node_modules
+wrangler.jsonc

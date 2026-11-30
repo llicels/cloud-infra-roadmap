@@ -1,0 +1,23 @@
+{
+  "name": "cloud-infra-roadmap",
+  "compatibility_date": "2026-11-30",
+  "main": "./worker.mjs",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/auth/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cloud-infra-roadmap",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "OWNER_GITHUB_ID": "106888210"
+  }
+}
