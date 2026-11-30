@@ -4,6 +4,8 @@
   const providerButton = document.getElementById('login-btn');
   const button = document.getElementById('passkey-login');
   const status = document.getElementById('passkey-status');
+  const add = document.getElementById('passkey-add');
+  const exit = document.getElementById('edit-exit');
   const webauthn = window.PublicKeyCredential;
   const enrollment = /^#passkey=([a-f0-9]{64})$/.exec(window.location.hash)?.[1];
 
@@ -22,8 +24,12 @@
     typeof webauthn.parseRequestOptionsFromJSON === 'function';
   function updateButton() {
     button.hidden = providerButton.hidden || !supported;
+    add.hidden = exit.hidden || !supported;
   }
-  new MutationObserver(updateButton).observe(providerButton, { attributes: true, attributeFilter: ['hidden'] });
+  const observer = new MutationObserver(updateButton);
+  for (const target of [providerButton, exit]) {
+    observer.observe(target, { attributes: true, attributeFilter: ['hidden'] });
+  }
   updateButton();
   if (enrollment && !supported) {
     showStatus('Abra o link em uma versão atualizada do Edge, Chrome, Firefox ou Safari para criar a passkey.');
@@ -40,7 +46,8 @@
     if (!response.ok) {
       const errors = {
         passkey_not_registered: 'A passkey ainda não foi criada. Abra o link de configuração.',
-        passkey_already_registered: 'A passkey já foi criada. Abra o roadmap e escolha Entrar com passkey.',
+        passkey_already_registered: 'Esta passkey já está cadastrada.',
+        owner_required: 'Entre no modo edição antes de adicionar uma passkey.',
         passkey_enrollment_invalid: 'O link de configuração expirou ou é inválido.',
         passkey_challenge_expired: 'A solicitação expirou. Tente de novo pelo botão.',
         passkey_not_verified: 'A passkey não foi reconhecida pelo site.'
@@ -49,6 +56,21 @@
     }
     return value;
   }
+
+  add.addEventListener('click', async function () {
+    add.disabled = true;
+    showStatus('');
+    try {
+      const options = await call('add-options');
+      const credential = await navigator.credentials.create({ publicKey: webauthn.parseCreationOptionsFromJSON(options) });
+      await call('add-verify', { credential: credential.toJSON() });
+      showStatus('Passkey adicionada. Agora você pode usá-la para entrar no roadmap.');
+    } catch (error) {
+      showStatus(error.name === 'NotAllowedError' ? 'O cadastro da passkey foi cancelado ou expirou.' : error.message);
+    } finally {
+      add.disabled = false;
+    }
+  });
 
   button.addEventListener('click', async function () {
     button.disabled = true;

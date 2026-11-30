@@ -4,7 +4,7 @@ import {
 } from '@simplewebauthn/server';
 import {
   cookie, digest, guarded, HttpError, json, limitedJson, nowSeconds, randomSecret,
-  readCookie, requireConfig, sameOrigin, SESSION_COOKIE, SESSION_SECONDS
+  readCookie, readSession, requireConfig, sameOrigin, SESSION_COOKIE, SESSION_SECONDS
 } from './backend.js';
 import { enrollmentExpires, enrollmentHash } from './passkey-enrollment.js';
 
@@ -15,16 +15,18 @@ const CHALLENGE_SECONDS = 300;
 const schemas = [
   'CREATE TABLE IF NOT EXISTS roadmap_passkey (owner_id INTEGER PRIMARY KEY CHECK (owner_id = 1), credential TEXT NOT NULL, counter INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS roadmap_passkey_challenges (id TEXT PRIMARY KEY, operation TEXT NOT NULL, challenge TEXT NOT NULL, expires_at INTEGER NOT NULL)',
-  'CREATE INDEX IF NOT EXISTS roadmap_passkey_expiry ON roadmap_passkey_challenges (expires_at)'
+  'CREATE INDEX IF NOT EXISTS roadmap_passkey_expiry ON roadmap_passkey_challenges (expires_at)',
+  'CREATE TABLE IF NOT EXISTS roadmap_passkeys (id TEXT PRIMARY KEY NOT NULL, credential TEXT NOT NULL, counter INTEGER NOT NULL)',
+  "INSERT OR IGNORE INTO roadmap_passkeys (id, credential, counter) SELECT json_extract(credential, '$.id'), credential, counter FROM roadmap_passkey WHERE owner_id = 1"
 ];
-const select = 'SELECT credential, counter FROM roadmap_passkey WHERE owner_id = 1';
+const select = 'SELECT id, credential, counter FROM roadmap_passkeys';
 
-async function currentCredential(db) {
+async function currentCredentials(db) {
   try {
-    return await db.prepare(select).first();
+    return (await db.prepare(select).all()).results;
   } catch {
     await db.batch(schemas.map(sql => db.prepare(sql)));
-    return db.prepare(select).first();
+    return (await db.prepare(select).all()).results;
   }
 }
 
@@ -78,22 +80,26 @@ export const passkey = guarded(async ({ request, env }) => {
   const input = await limitedJson(request);
   const action = input?.action;
   const db = env.DB;
-  const saved = await currentCredential(db);
+  const adding = action === 'add-options' || action === 'add-verify';
+  const registering = action === 'register-options' || action === 'register-verify';
+  if (adding && !(await readSession(request, env))) throw new HttpError(403, 'owner_required');
+  const saved = await currentCredentials(db);
+  if (registering) await checkEnrollment(input.enrollment, saved.length > 0);
+  const registrationOperation = adding ? 'add' : 'register';
 
-  if (action === 'register-options') {
-    await checkEnrollment(input.enrollment, saved);
+  if (action === 'register-options' || action === 'add-options') {
     const options = await generateRegistrationOptions({
       rpName: 'Cloud & Infra Roadmap', rpID: RP_ID,
       userName: 'llicels', userDisplayName: 'Alice', userID: new TextEncoder().encode('roadmap-owner'),
       attestationType: 'none',
+      excludeCredentials: saved.map(({ id }) => ({ id })),
       authenticatorSelection: { residentKey: 'preferred', userVerification: 'required' }
     });
-    return beginChallenge(db, 'register', options);
+    return beginChallenge(db, registrationOperation, options);
   }
 
-  if (action === 'register-verify') {
-    await checkEnrollment(input.enrollment, saved);
-    const challenge = await consumeChallenge(request, db, 'register');
+  if (action === 'register-verify' || action === 'add-verify') {
+    const challenge = await consumeChallenge(request, db, registrationOperation);
     const registration = await verifyRegistrationResponse({
       response: input.credential, expectedChallenge: challenge, expectedOrigin: ORIGIN,
       expectedRPID: RP_ID, requireUserVerification: true
@@ -103,34 +109,39 @@ export const passkey = guarded(async ({ request, env }) => {
     }
     const { id, publicKey, counter, transports } = registration.registrationInfo.credential;
     const record = JSON.stringify({ id, publicKey: Array.from(publicKey), transports });
-    const created = await db.prepare(
-      'INSERT INTO roadmap_passkey (owner_id, credential, counter) VALUES (1, ?, ?) ON CONFLICT(owner_id) DO NOTHING'
-    ).bind(record, counter).run();
+    const created = adding
+      ? await db.prepare('INSERT OR IGNORE INTO roadmap_passkeys (id, credential, counter) VALUES (?, ?, ?)')
+        .bind(id, record, counter).run()
+      : await db.prepare('INSERT OR IGNORE INTO roadmap_passkeys (id, credential, counter) SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM roadmap_passkeys)')
+        .bind(id, record, counter).run();
     if (created.meta.changes !== 1) throw new HttpError(409, 'passkey_already_registered');
+    if (adding) return json({ ok: true }, 200, { 'Set-Cookie': cookie(CHALLENGE_COOKIE, '', 0) });
     return sessionResponse(request, env);
   }
 
   if (action !== 'login-options' && action !== 'login-verify') throw new HttpError(400, 'invalid_passkey_action');
-  if (!saved) throw new HttpError(404, 'passkey_not_registered');
-  const credential = JSON.parse(saved.credential);
+  if (!saved.length) throw new HttpError(404, 'passkey_not_registered');
   if (action === 'login-options') {
     const options = await generateAuthenticationOptions({
       rpID: RP_ID, userVerification: 'required',
-      allowCredentials: [{ id: credential.id, transports: credential.transports }]
+      allowCredentials: saved.map(({ id }) => ({ id }))
     });
     return beginChallenge(db, 'login', options);
   }
 
   const challenge = await consumeChallenge(request, db, 'login');
+  const match = saved.find(({ id }) => id === input.credential?.id);
+  if (!match) throw new HttpError(403, 'passkey_not_verified');
+  const credential = JSON.parse(match.credential);
   const authentication = await verifyAuthenticationResponse({
     response: input.credential, expectedChallenge: challenge, expectedOrigin: ORIGIN, expectedRPID: RP_ID,
     requireUserVerification: true,
-    credential: { ...credential, publicKey: Uint8Array.from(credential.publicKey), counter: saved.counter }
+    credential: { ...credential, publicKey: Uint8Array.from(credential.publicKey), counter: match.counter }
   }).catch(() => null);
   if (!authentication?.verified) throw new HttpError(403, 'passkey_not_verified');
   const updated = await db.prepare(
-    'UPDATE roadmap_passkey SET counter = ? WHERE owner_id = 1 AND counter = ?'
-  ).bind(authentication.authenticationInfo.newCounter, saved.counter).run();
+    'UPDATE roadmap_passkeys SET counter = ? WHERE id = ? AND counter = ?'
+  ).bind(authentication.authenticationInfo.newCounter, match.id, match.counter).run();
   if (updated.meta.changes !== 1) throw new HttpError(409, 'passkey_challenge_expired');
   return sessionResponse(request, env);
 });
