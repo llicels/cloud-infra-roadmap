@@ -1,5 +1,5 @@
 import schema from './migrations/0001_roadmap.sql';
-import { guarded, json, limitedJson, methodNotAllowed, requireConfig, validateProgress } from './functions/_shared/backend.js';
+import { HttpError, guarded, json, limitedJson, methodNotAllowed, requireConfig, validateProgress } from './functions/_shared/backend.js';
 import { onRequestGet as login } from './functions/auth/login.js';
 import { onRequestGet as callback } from './functions/auth/callback.js';
 import { onRequestPost as logout } from './functions/auth/logout.js';
@@ -13,20 +13,34 @@ const initialStatements = schema.split(';').map(sql => sql.trim()).filter(Boolea
 const readProgress = guarded(async ({ env }) => {
   requireConfig(env, 'DB');
   const db = env.DB;
+  let row;
   try {
-    const row = await db.prepare(progressQuery).first();
-    if (row) return json(JSON.parse(row.payload));
-  } catch (error) {
-    if (!/no such table: (?:main\.)?roadmap_progress\b/i.test(error.message)) throw error;
-    await db.batch(initialStatements.map(sql => db.prepare(sql)));
+    row = await db.prepare(progressQuery).first();
+  } catch {
+    try {
+      await db.batch(initialStatements.map(sql => db.prepare(sql)));
+      row = await db.prepare(progressQuery).first();
+    } catch {
+      throw new HttpError(503, 'progress_database_unavailable');
+    }
   }
+  if (row) return json(JSON.parse(row.payload));
 
-  const response = await fetch(progressSource, { redirect: 'error', signal: AbortSignal.timeout(10000) });
-  if (!response.ok) throw new Error('Progress source unavailable');
-  const initial = validateProgress(await limitedJson(response, false));
-  await db.prepare('INSERT INTO roadmap_progress (id, payload) VALUES (1, ?) ON CONFLICT(id) DO NOTHING')
-    .bind(JSON.stringify(initial)).run();
-  const row = await db.prepare(progressQuery).first();
+  let initial;
+  try {
+    const response = await fetch(progressSource, { redirect: 'error', signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error('Progress source unavailable');
+    initial = validateProgress(await limitedJson(response, false));
+  } catch {
+    throw new HttpError(503, 'progress_source_unavailable');
+  }
+  try {
+    await db.prepare('INSERT INTO roadmap_progress (id, payload) VALUES (1, ?) ON CONFLICT(id) DO NOTHING')
+      .bind(JSON.stringify(initial)).run();
+    row = await db.prepare(progressQuery).first();
+  } catch {
+    throw new HttpError(503, 'progress_import_failed');
+  }
   return json(JSON.parse(row.payload));
 });
 
