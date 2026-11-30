@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#F5F3EC">
   <title>Cloud &amp; Infra Roadmap 4.1</title>
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=4.7.0">
+  <link rel="stylesheet" href="style.css?v=4.7.1">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -18,9 +18,9 @@
         <span class="brand-title">Cloud &amp; Infra Roadmap</span>
         <span class="brand-version">4.1</span>
       </a>
-      <div id="topbar-progress" class="topbar-progress" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="69" aria-valuenow="0">
+      <div id="topbar-progress" class="topbar-progress" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="91" aria-valuenow="0">
         <span class="topbar-progress-track" aria-hidden="true"><span id="topbar-progress-fill" class="topbar-progress-fill"></span></span>
-        <span id="topbar-progress-text" class="topbar-progress-text">0/69 · 0%</span>
+        <span id="topbar-progress-text" class="topbar-progress-text">0/91 · 0%</span>
       </div>
       <div class="topbar-actions">
         <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
@@ -56,7 +56,7 @@
       <div class="sidebar-inner">
         <section class="overall" aria-label="Progresso geral">
           <div id="overall-ring" class="overall-ring-wrap"></div>
-          <p id="overall-count" class="overall-count">0 de 69 atividades</p>
+          <p id="overall-count" class="overall-count">0 de 91 atividades</p>
         </section>
 
         <section id="continue-box" class="continue"></section>
@@ -69,7 +69,6 @@
 
         <nav class="view-nav" aria-label="Seções">
           <a class="view-link" data-view="home" href="?view=home">Início</a>
-          <a class="view-link" data-view="anthropic" href="?view=anthropic">Certificação Anthropic</a>
           <a class="view-link" data-view="materials" href="?view=materials">Materiais</a>
           <button class="view-link checkpoint-shortcut" id="checkpoint-nav-link" type="button">
             Checkpoint
@@ -99,7 +98,7 @@
 
         <div class="stat-strip" role="group" aria-label="Resumo do progresso">
           <div class="stat">
-            <span id="home-done" class="stat-value">0/69</span>
+            <span id="home-done" class="stat-value">0/91</span>
             <span class="stat-label">atividades concluídas</span>
           </div>
           <div class="stat">
@@ -107,7 +106,7 @@
             <span class="stat-label">do roadmap</span>
           </div>
           <div class="stat">
-            <span id="home-stages" class="stat-value">0/7</span>
+            <span id="home-stages" class="stat-value">0/8</span>
             <span class="stat-label">etapas concluídas</span>
           </div>
           <div class="stat">
@@ -117,10 +116,10 @@
         </div>
 
         <div class="home-progress">
-          <div id="home-bar" class="progress-bar" role="progressbar" aria-label="Progresso geral do roadmap" aria-valuemin="0" aria-valuemax="69" aria-valuenow="0">
+          <div id="home-bar" class="progress-bar" role="progressbar" aria-label="Progresso geral do roadmap" aria-valuemin="0" aria-valuemax="91" aria-valuenow="0">
             <span id="home-fill" class="progress-fill"></span>
           </div>
-          <p id="home-progress-text" class="progress-text">0 de 69 atividades concluídas</p>
+          <p id="home-progress-text" class="progress-text">0 de 91 atividades concluídas</p>
         </div>
 
         <div class="home-grid">
@@ -189,49 +188,6 @@
         <div id="materials-list"></div>
       </section>
 
-      <section id="view-anthropic" class="view certification" aria-labelledby="anthropic-title" hidden>
-        <header class="view-head">
-          <h2 id="anthropic-title" tabindex="-1">Claude Certified Developer – Foundations</h2>
-          <p class="view-sub">CCDV-F · A partir de 7 de dezembro de 2026 · 70 questões em 120 minutos, das quais 60 contam para a nota.</p>
-          <ul class="cert-links">
-            <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener noreferrer">Guia oficial a partir de 7/12</a></li>
-            <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf" target="_blank" rel="noopener noreferrer">Guia oficial até 6/12</a></li>
-            <li><a href="https://anthropic-partners.skilljar.com/page/partner-certifications" target="_blank" rel="noopener noreferrer">Cursos de preparação e inscrição na Partner Academy</a></li>
-          </ul>
-        </header>
-
-        <section class="home-section" aria-labelledby="cert-topics">
-          <h3 id="cert-topics">O que estudar</h3>
-          <dl class="cert-list">
-            <div><dt>Aplicações e integração <span>20%</span></dt><dd>Messages API, streaming e <code>stop_reason</code>, visão e Files API. Treine quando usar tempo real ou lotes, como lidar com rate limits e timeouts, e como fixar versões do modelo e do prompt no CI. <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages" target="_blank" rel="noopener noreferrer">Messages API</a> · <a href="https://platform.claude.com/docs/en/api/errors" target="_blank" rel="noopener noreferrer">Erros da API</a></dd></div>
-            <div><dt>Agentes e workflows <span>17%</span></dt><dd>Compare workflow determinístico, loop próprio, Agent SDK e Managed Agents. Pratique encerrar o loop, isolar contexto entre subagentes e executar regras obrigatórias com hooks. <a href="https://platform.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener noreferrer">Agent SDK</a> · <a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener noreferrer">Managed Agents</a></dd></div>
-            <div><dt>Engenharia de prompts e contexto <span>15%</span></dt><dd>Revise instruções de sistema e exemplos. Use schema para validar a saída, poda ou compactação para controlar contexto e citações para fundamentar a resposta. Compare contexto integral e recuperação de trechos.</dd></div>
-            <div><dt>Seleção e otimização de modelos <span>12%</span></dt><dd>Compare modelos por qualidade, latência e custo. Pratique escolher o nível de esforço, posicionar pontos de cache e decidir entre lotes e orçamento de tokens. Use avaliações de regressão ao mudar de modelo.</dd></div>
-            <div><dt>Avaliação, testes e depuração <span>10%</span></dt><dd>Monte um conjunto de referência rotulado, calibre um avaliador LLM com exemplos humanos e use traces para distinguir falhas de integração, perda de contexto e desvios de formato.</dd></div>
-            <div><dt>Ferramentas e MCP <span>10%</span></dt><dd>Modele schemas, descrições, erros e aprovações das ferramentas. Revise tools, resources e prompts do MCP, autenticação e a escolha entre stdio e HTTP. Explique quando usar ferramenta nativa, custom tool, Skill ou servidor MCP. <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">Arquitetura MCP</a></dd></div>
-            <div><dt>Claude Code <span>8%</span></dt><dd>Revise precedência de <code>CLAUDE.md</code> e <code>settings.json</code>, sessões, permissões e execução headless. Escolha entre Skills, Rules, plugins, hooks e subagentes conforme o fluxo. <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">Configurações</a> · <a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener noreferrer">Como o Claude Code funciona</a></dd></div>
-            <div><dt>Segurança <span>8%</span></dt><dd>Estude defesa contra prompt injection em conteúdo externo, permissões mínimas, validações determinísticas e aprovação humana para ações destrutivas. Mantenha chaves no servidor e separe credenciais por ambiente.</dd></div>
-          </dl>
-        </section>
-
-        <section class="home-section" aria-labelledby="cert-practice">
-          <h3 id="cert-practice">Exercício prático</h3>
-          <p>Monte em Python um assistente que responde perguntas sobre documentos fictícios, consulta uma ferramenta somente leitura e devolve JSON com citações. Simule um timeout e uma saída fora do schema. Compare as correções com um conjunto de casos rotulados e confira o impacto do cache no uso de tokens.</p>
-        </section>
-
-        <section class="home-section" aria-labelledby="cert-mocks">
-          <h3 id="cert-mocks">Questões e simulados</h3>
-          <dl class="cert-list">
-            <div><dt>Amostras da Anthropic</dt><dd>Faça as questões comentadas da seção 7 do <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener noreferrer">guia de dezembro</a> para calibrar o nível e o estilo da prova.</dd></div>
-            <div><dt><a href="https://certprep.pratechlabs.com/claude/ccdv-f/" target="_blank" rel="noopener noreferrer">CertPrep v1.1</a></dt><dd>Gratuito. Dois simulados de 70 questões no formato de dezembro. Faça um simulado inédito sem consulta e marque também os acertos por descarte para revisão.</dd></div>
-            <div><dt><a href="https://ccdvprep.org/" target="_blank" rel="noopener noreferrer">CCDV Prep</a> e <a href="https://www.certsafari.com/anthropic/claude-developer-foundations" target="_blank" rel="noopener noreferrer">CertSafari</a></dt><dd>Use os bancos para reforçar os domínios com mais erros. Cruze os tópicos e pesos com o guia oficial vigente.</dd></div>
-            <div><dt><a href="https://cert-pro-quest.lovable.app/" target="_blank" rel="noopener noreferrer">Matthew Purcell · Claude Certification Practice Portal</a></dt><dd>Gratuito, com modo cronometrado e revisão comentada. Use o conjunto de 53 questões para variar os cenários e reserve o CertPrep v1.1 para ensaiar a duração da prova de dezembro.</dd></div>
-            <div><dt><a href="https://www.examprepper.co/exams" target="_blank" rel="noopener noreferrer">Exam Prepper</a></dt><dd>No catálogo, selecione Anthropic e depois CCDV-F. Use como banco complementar. Compare as explicações com a documentação da Anthropic.</dd></div>
-            <div><dt><a href="https://portal.tutorialsdojo.com/product/claude-certified-developer-foundations-ccdv-f-practice-exams/" target="_blank" rel="noopener noreferrer">Tutorials Dojo · CCDV-F Practice Exams</a></dt><dd>Pago. Inclui modos cronometrado, aleatório, por seção e de revisão. Confira o alinhamento com o guia de dezembro antes de usar a pontuação como referência.</dd></div>
-          </dl>
-        </section>
-      </section>
-
       <section id="view-about" class="view" aria-labelledby="about-title" hidden>
         <header class="view-head">
           <h2 id="about-title" tabindex="-1">Sobre este roadmap</h2>
@@ -254,8 +210,8 @@
     <p class="noscript-warning">Esta aplicação precisa de JavaScript para exibir o roadmap e acompanhar o progresso. Ative o JavaScript no navegador.</p>
   </noscript>
 
-  <script src="data/roadmap.js?v=4.6.4"></script>
+  <script src="data/roadmap.js?v=4.7.1"></script>
   <script src="data/progress.js?v=4.5.0"></script>
-  <script src="script.js?v=4.7.0"></script>
+  <script src="script.js?v=4.7.1"></script>
 </body>
 </html>

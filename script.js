@@ -12,7 +12,7 @@
   const UI_VERSION = 1;
   const UNAVAILABLE_NOTE = 'Não foi possível salvar localmente neste navegador. O progresso vale apenas nesta sessão.';
   const FILTERS = ['all', 'pending', 'done'];
-  const VIEWS = ['home', 'roadmap', 'materials', 'anthropic', 'about'];
+  const VIEWS = ['home', 'roadmap', 'materials', 'about'];
 
   /**
    * Modos de exibição:
@@ -413,7 +413,8 @@
     return {
       stage: Number.isInteger(stage) ? stage : null,
       view: VIEWS.indexOf(view) !== -1 ? view : null,
-      checkpointShortcut: view === 'checkpoint'
+      checkpointShortcut: view === 'checkpoint',
+      anthropicShortcut: view === 'anthropic'
     };
   }
 
@@ -426,6 +427,9 @@
         uiState.activeStage = checkpoint.stage;
         pendingCheckpointFocus = checkpoint.id;
       }
+    } else if (route.anthropicShortcut) {
+      uiState.view = 'roadmap';
+      uiState.activeStage = index.anthropicStageNumber;
     } else if (route.view) {
       uiState.view = route.view;
     } else if (route.stage) {
@@ -433,7 +437,7 @@
     } else {
       uiState.view = 'home';
     }
-    if (!route.checkpointShortcut && route.stage && index.stageByNumber[route.stage]) {
+    if (!route.checkpointShortcut && !route.anthropicShortcut && route.stage && index.stageByNumber[route.stage]) {
       uiState.activeStage = route.stage;
     }
     if (!index.stageByNumber[uiState.activeStage]) {
@@ -966,9 +970,12 @@
       checkpointByStage: {},
       checkpointMeta: {}
     };
-    data.stages.forEach(function (stage) {
+    data.stages.forEach(function (stage, position) {
+      const displayNumber = position + 1;
+      if (stage.id === 'etapa-8') idx.anthropicStageNumber = stage.number;
       const stageRef = {
         number: stage.number,
+        displayNumber: displayNumber,
         title: stage.title,
         period: stage.period || '',
         objective: stage.objective || '',
@@ -993,7 +1000,7 @@
         });
         const blockRef = {
           id: block.id,
-          code: block.code,
+          code: block.code.replace(/^\d+(?=\.)/, String(displayNumber)),
           title: block.title,
           period: block.period || '',
           estimate: block.estimate || '',
@@ -1157,7 +1164,7 @@
         'data-stage': String(stage.number)
       }, [
         el('span', { class: 'stage-nav-head' }, [
-          el('span', { class: 'stage-nav-num', text: String(stage.number) }),
+          el('span', { class: 'stage-nav-num', text: String(stage.displayNumber) }),
           el('span', { class: 'stage-nav-title', text: stage.title })
         ]),
         el('span', { class: 'stage-nav-meta' }, [
@@ -1305,7 +1312,7 @@
         href: '?etapa=' + stage.number,
         'data-stage': String(stage.number)
       }, [
-        el('span', { class: 'stage-row-num', text: String(stage.number) }),
+        el('span', { class: 'stage-row-num', text: String(stage.displayNumber) }),
         el('span', { class: 'stage-row-main' }, [
           el('span', { class: 'stage-row-title', text: stage.title }),
           el('span', { class: 'stage-row-period', text: stage.period })
@@ -1383,7 +1390,7 @@
       ref.link.classList.toggle('is-progress', progress.done > 0 && progress.done < progress.total);
       ref.link.setAttribute(
         'aria-label',
-        'Etapa ' + stage.number + ' — ' + stage.title + ', ' + progress.done + ' de ' + progress.total + ' atividades, ' + status
+        'Etapa ' + stage.displayNumber + ' — ' + stage.title + ', ' + progress.done + ' de ' + progress.total + ' atividades, ' + status
       );
     });
 
@@ -1438,10 +1445,10 @@
     if (!stage) {
       return;
     }
-    ui.stageEyebrow.textContent = 'Etapa ' + stage.number;
+    ui.stageEyebrow.textContent = 'Etapa ' + stage.displayNumber;
     ui.stageTitle.textContent = stage.title;
     ui.stageObjective.textContent = stage.objective || '';
-    ui.stageBar.setAttribute('aria-label', 'Progresso da etapa ' + stage.number);
+    ui.stageBar.setAttribute('aria-label', 'Progresso da etapa ' + stage.displayNumber);
     ui.stageBar.setAttribute('aria-valuemax', String(stage.taskIds.length));
     ui.stageBar.setAttribute('aria-valuenow', '0');
 
@@ -1695,7 +1702,7 @@
       ref.link.classList.toggle('is-complete', progress.total > 0 && progress.done === progress.total);
       ref.link.setAttribute(
         'aria-label',
-        'Etapa ' + stage.number + ' — ' + stage.title + ', ' + progress.done + ' de ' + progress.total + ' atividades'
+        'Etapa ' + stage.displayNumber + ' — ' + stage.title + ', ' + progress.done + ' de ' + progress.total + ' atividades'
       );
     });
 
@@ -1900,7 +1907,7 @@
     const needle = fold(query);
     const groups = [];
     index.stages.forEach(function (stage) {
-      const stageMatch = fold('etapa ' + stage.number + ' ' + stage.title).indexOf(needle) !== -1;
+      const stageMatch = fold('etapa ' + stage.displayNumber + ' ' + stage.title).indexOf(needle) !== -1;
       stage.blocks.forEach(function (block) {
         const blockMatch = fold(block.code + ' ' + block.title).indexOf(needle) !== -1;
         const tasks = block.steps.filter(function (step) {
@@ -1915,7 +1922,7 @@
 
     const checkpointGroups = [];
     index.stages.forEach(function (stage) {
-      const stageMatch = fold('etapa ' + stage.number + ' ' + stage.title).indexOf(needle) !== -1;
+      const stageMatch = fold('etapa ' + stage.displayNumber + ' ' + stage.title).indexOf(needle) !== -1;
       const items = (index.checkpointByStage[stage.number] || []).filter(function (item) {
         return stageMatch || fold(item.area + ' ' + item.text).indexOf(needle) !== -1;
       });
@@ -1954,7 +1961,7 @@
         list.appendChild(el('li', null, [button]));
       });
       ui.searchResults.appendChild(el('div', { class: 'result-group' }, [
-        el('p', { class: 'result-stage', text: 'Etapa ' + group.stage.number + ' · ' + group.stage.title }),
+        el('p', { class: 'result-stage', text: 'Etapa ' + group.stage.displayNumber + ' · ' + group.stage.title }),
         el('p', { class: 'result-block-title', text: group.block.code + ' · ' + group.block.title }),
         list
       ]));
@@ -1972,7 +1979,7 @@
         list.appendChild(el('li', null, [button]));
       });
       ui.searchResults.appendChild(el('div', { class: 'result-group' }, [
-        el('p', { class: 'result-stage', text: 'Etapa ' + group.stage.number + ' · ' + group.stage.title }),
+        el('p', { class: 'result-stage', text: 'Etapa ' + group.stage.displayNumber + ' · ' + group.stage.title }),
         el('p', { class: 'result-block-title', text: 'Autoavaliação final' }),
         list
       ]));
@@ -2370,7 +2377,6 @@
       home: ui.viewHome,
       roadmap: ui.viewRoadmap,
       materials: ui.viewMaterials,
-      anthropic: document.getElementById('view-anthropic'),
       about: ui.viewAbout
     };
 

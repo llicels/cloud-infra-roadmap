@@ -317,6 +317,212 @@ window.ROADMAP = {
       ]
     },
     {
+      "id": "etapa-8",
+      "number": 8,
+      "title": "Anthropic: Claude Certified Developer – Foundations",
+      "period": "Dezembro de 2026 · antes da AZ-900",
+      "objective": "Preparar a CCDV-F pelo guia vigente desde 7/12: 70 questões em 120 minutos, 60 pontuadas. Comece por integração, agentes e contexto, que somam 52% da prova. Se for fazer a prova até 6/12, use o guia anterior, indicado no primeiro bloco.",
+      "blocks": [
+        {
+          "id": "e8-b1",
+          "code": "8.1",
+          "title": "Messages API, integração e escolha de modelos",
+          "period": "",
+          "objective": "Revisar Aplicações e integração (20%) e Seleção e otimização de modelos (12%).",
+          "learn": "Guia oficial CCDV-F a partir de 7/12",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "extraReadings": [
+            {
+              "learn": "Guia oficial até 6/12",
+              "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf"
+            },
+            {
+              "learn": "Preparação e inscrição na Partner Academy",
+              "url": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+            },
+            {
+              "learn": "Messages API",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+            },
+            {
+              "learn": "Erros da API",
+              "url": "https://platform.claude.com/docs/en/api/errors"
+            }
+          ],
+          "steps": [
+            {
+              "id": "e8-b1-s1",
+              "type": "task",
+              "text": "Implementar uma chamada à Messages API e identificar os eventos de streaming, o stop_reason, a entrada de imagens e o uso da Files API."
+            },
+            {
+              "id": "e8-b1-s2",
+              "type": "task",
+              "text": "Comparar tempo real com processamento em lote. Decidir quando tratar rate limits, sobrecarga e timeouts com retry e quando corrigir a requisição. Fixar versões do modelo e do prompt no CI."
+            },
+            {
+              "id": "e8-b1-s3",
+              "type": "task",
+              "text": "Comparar modelos por qualidade, latência e custo. Testar esforço de raciocínio, orçamento de tokens e posição dos pontos de cache."
+            }
+          ],
+          "readyWhen": "Consigo diagnosticar uma integração que interrompe o streaming cedo e justificar a escolha de modelo e cache.",
+          "estimate": "2–3 horas"
+        },
+        {
+          "id": "e8-b2",
+          "code": "8.2",
+          "title": "Agentes, ferramentas e MCP",
+          "period": "",
+          "objective": "Revisar Agentes e workflows (17%) e Ferramentas e MCP (10%).",
+          "learn": "Claude Agent SDK",
+          "url": "https://platform.claude.com/docs/en/agent-sdk/overview",
+          "extraReadings": [
+            {
+              "learn": "Managed Agents",
+              "url": "https://platform.claude.com/docs/en/managed-agents/overview"
+            },
+            {
+              "learn": "Arquitetura MCP",
+              "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+            }
+          ],
+          "steps": [
+            {
+              "id": "e8-b2-s1",
+              "type": "task",
+              "text": "Comparar workflow determinístico, loop próprio, Agent SDK e Managed Agents. Praticar término do loop, subagentes com contexto isolado e hooks para ações obrigatórias."
+            },
+            {
+              "id": "e8-b2-s2",
+              "type": "task",
+              "text": "Criar uma ferramenta somente leitura com schema, erros tratáveis e resposta enxuta. Escolher entre ferramenta nativa, custom tool, Skill e MCP."
+            },
+            {
+              "id": "e8-b2-s3",
+              "type": "task",
+              "text": "Explicar tools, resources e prompts do MCP e quando usar stdio ou HTTP com autenticação."
+            }
+          ],
+          "readyWhen": "Consigo escolher uma arquitetura para o cenário e explicar onde ficam a ferramenta, as permissões e a lógica do agente.",
+          "estimate": "2–3 horas"
+        },
+        {
+          "id": "e8-b3",
+          "code": "8.3",
+          "title": "Prompts, contexto e avaliações",
+          "period": "",
+          "objective": "Revisar Engenharia de prompts e contexto (15%) e Avaliação, testes e depuração (10%).",
+          "learn": "Guia oficial · domínios 4 e 6",
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+          "extraReadings": [],
+          "steps": [
+            {
+              "id": "e8-b3-s1",
+              "type": "task",
+              "text": "Em Python, montar um assistente que responda sobre documentos fictícios. Combinar uma ferramenta somente leitura com JSON validado e citações. Testar quando usar contexto completo, recuperar só trechos, podar ou compactar."
+            },
+            {
+              "id": "e8-b3-s2",
+              "type": "task",
+              "text": "Simular timeout e desvio de schema. Usar traces para distinguir falha de integração, perda de contexto e resposta inválida."
+            },
+            {
+              "id": "e8-b3-s3",
+              "type": "task",
+              "text": "Criar um conjunto de referência rotulado, calibrar um avaliador LLM com exemplos humanos e rodar regressão antes de trocar o prompt ou o modelo."
+            }
+          ],
+          "readyWhen": "Consigo reproduzir uma falha, medir a correção e explicar o que entra no contexto.",
+          "estimate": "2–3 horas"
+        },
+        {
+          "id": "e8-b4",
+          "code": "8.4",
+          "title": "Claude Code e segurança",
+          "period": "",
+          "objective": "Revisar Claude Code (8%) e Segurança (8%).",
+          "learn": "Configurações do Claude Code",
+          "url": "https://code.claude.com/docs/en/settings",
+          "extraReadings": [
+            {
+              "learn": "Como o Claude Code funciona",
+              "url": "https://code.claude.com/docs/en/how-claude-code-works"
+            }
+          ],
+          "steps": [
+            {
+              "id": "e8-b4-s1",
+              "type": "task",
+              "text": "Revisar precedência de CLAUDE.md e settings.json, permissões, sessões e modo headless. Escolher entre Skill, Rule, plugin, hook e subagente para um fluxo recorrente."
+            },
+            {
+              "id": "e8-b4-s2",
+              "type": "task",
+              "text": "Definir permissões mínimas, validações determinísticas e aprovação humana para ações destrutivas. Explicar como lidar com instruções vindas de documentos e separar chaves por ambiente."
+            }
+          ],
+          "readyWhen": "Consigo propor uma extensão do Claude Code e indicar onde aplicar cada controle de segurança.",
+          "estimate": "1–2 horas"
+        },
+        {
+          "id": "e8-b5",
+          "code": "8.5",
+          "title": "Revisão, simulados e exame CCDV-F",
+          "period": "",
+          "objective": "Usar as questões oficiais para calibrar o estilo e praticar com questões inéditas.",
+          "learn": "CertPrep v1.1 — dois simulados de 70 questões",
+          "url": "https://certprep.pratechlabs.com/claude/ccdv-f/",
+          "extraReadings": [
+            {
+              "learn": "CCDV Prep",
+              "url": "https://ccdvprep.org/"
+            },
+            {
+              "learn": "CertSafari",
+              "url": "https://www.certsafari.com/anthropic/claude-developer-foundations"
+            },
+            {
+              "learn": "Matthew Purcell — Claude Certification Practice Portal",
+              "url": "https://cert-pro-quest.lovable.app/"
+            },
+            {
+              "learn": "Exam Prepper — Anthropic › CCDV-F",
+              "url": "https://www.examprepper.co/exams"
+            },
+            {
+              "learn": "Tutorials Dojo — CCDV-F Practice Exams (pago)",
+              "url": "https://portal.tutorialsdojo.com/product/claude-certified-developer-foundations-ccdv-f-practice-exams/"
+            }
+          ],
+          "steps": [
+            {
+              "id": "e8-b5-s1",
+              "type": "task",
+              "text": "Fazer as questões da seção 7 do guia oficial de dezembro e anotar o motivo de cada erro."
+            },
+            {
+              "id": "e8-b5-s2",
+              "type": "task",
+              "text": "Fazer um CertPrep v1.1 inédito sem consulta, com até 120 minutos. Marcar os acertos por descarte e revisar junto com os erros."
+            },
+            {
+              "id": "e8-b5-s3",
+              "type": "task",
+              "text": "Praticar os domínios mais fracos com CCDV Prep ou CertSafari. Variar os cenários com Matthew Purcell, Exam Prepper ou Tutorials Dojo."
+            },
+            {
+              "id": "e8-b5-n1",
+              "type": "note",
+              "text": "O portal de Matthew Purcell tem 53 questões. Em Exam Prepper, selecione Anthropic e depois CCDV-F. O Tutorials Dojo é pago. Compare a cobertura dos bancos externos com o guia de dezembro."
+            }
+          ],
+          "readyWhen": "Consigo justificar as alternativas, reconheço os erros que voltam a aparecer e tenho data de prova definida.",
+          "estimate": "3–4 horas"
+        }
+      ]
+    },
+    {
       "id": "etapa-5",
       "number": 5,
       "title": "Azure: AZ-900 e conceitos da AZ-104",
@@ -656,6 +862,7 @@ window.ROADMAP = {
     { "name": "GNS3 Docs", "url": "https://docs.gns3.com/" },
     { "name": "Docker Get Started", "url": "https://docs.docker.com/get-started/" },
     { "name": "Kubernetes Basics", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/" },
+    { "name": "Anthropic CCDV-F — guia oficial a partir de 7/12", "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" },
     { "name": "AZ-900 — playlist do Adam Marczak", "url": "https://www.youtube.com/playlist?list=PLGjZwEtPN7j-Q59JYso3L4_yoCjj2syrM" },
     { "name": "AZ-900 — guia oficial da prova", "url": "https://learn.microsoft.com/pt-br/credentials/certifications/resources/study-guides/az-900" },
     { "name": "AZ-900 — simulados e agendamento", "url": "https://learn.microsoft.com/pt-br/credentials/certifications/azure-fundamentals/" },
@@ -679,6 +886,6 @@ window.ROADMAP = {
       { "id": "ckpt-10", "stage": 7, "area": "Observabilidade", "text": "logs, métricas e KQL." },
       { "id": "ckpt-11", "stage": 7, "area": "Projeto final", "text": "projeto documentado." }
     ],
-    "certification": "A meta de certificação é a AZ-900 na etapa de Azure. As leituras da AZ-104 aprofundam os conceitos de administração abordados nessa etapa."
+    "certification": "Em dezembro, priorize a Claude Certified Developer – Foundations (CCDV-F). Em seguida, prepare a AZ-900 na etapa de Azure. As leituras da AZ-104 aprofundam os conceitos de administração abordados nessa etapa."
   }
 };

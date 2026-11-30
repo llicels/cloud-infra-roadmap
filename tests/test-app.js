@@ -168,21 +168,32 @@ function click(node) {
   const roadmap = vDom.window.ROADMAP;
   const totals = dataTotals(roadmap);
 
-  t('dados: 7 etapas', totals.stages === 7);
-  t('dados: 31 blocos', totals.blocks === 31);
-  t('dados: 77 atividades', totals.tasks === 77);
-  t('dados: 5 observações', totals.notes === 5);
+  t('dados: 8 etapas', totals.stages === 8);
+  t('dados: 36 blocos', totals.blocks === 36);
+  t('dados: 91 atividades', totals.tasks === 91);
+  t('dados: 6 observações', totals.notes === 6);
   t('dados: 11 competências no checkpoint', totals.checkpoint === 11);
-  t('dados: 14 materiais', totals.materials === 14);
+  t('dados: 15 materiais', totals.materials === 15);
 
-  t('sidebar: 7 etapas', doc.querySelectorAll('.stage-nav-link').length === 7);
+  t('sidebar: 8 etapas', doc.querySelectorAll('.stage-nav-link').length === 8);
+  const anthropicLink = doc.querySelector('.stage-nav-link[data-stage="8"]');
+  const azureLink = doc.querySelector('.stage-nav-link[data-stage="5"]');
+  t('CCDV-F imediatamente antes da AZ-900', anthropicLink.parentElement.nextElementSibling === azureLink.parentElement);
+  const anthropicDom = await boot(vStore, '?etapa=5&view=anthropic', config());
+  const anthropicDoc = anthropicDom.window.document;
+  const anthropicBlocks = anthropicDoc.querySelectorAll('#stage-blocks details.block');
+  t('CCDV-F: link antigo abre etapa com cinco blocos', /Claude Certified Developer/.test(anthropicDoc.getElementById('stage-title').textContent) && anthropicBlocks.length === 5);
+  t('CCDV-F: simulados no bloco de revisão', ['examprepper.co', 'tutorialsdojo.com', 'certprep.pratechlabs.com', 'ccdvprep.org', 'certsafari.com', 'cert-pro-quest.lovable.app'].every(domain => anthropicBlocks[4].querySelector('a[href*="' + domain + '"]')));
+  click(anthropicDoc.querySelector('.stage-nav-link[data-stage="5"]'));
+  t('AZ-900: endereço anterior preservado', /AZ-900/.test(anthropicDoc.getElementById('stage-title').textContent) && anthropicDom.window.location.search === '?etapa=5');
+  anthropicDom.window.close();
   t('sidebar: etapa 1 ativa', doc.querySelector('.stage-nav-link[data-stage="1"]').getAttribute('aria-current') === 'true');
   t('etapa ativa: título da etapa 1', /Setembro: Linux \+ Git/.test(doc.getElementById('stage-title').textContent));
   t('etapa 1: 4 blocos', doc.querySelectorAll('#stage-blocks details.block').length === 4);
   t('etapa 1: 12 atividades', doc.querySelectorAll('#stage-blocks .task input[type=checkbox]').length === 12);
   t('etapa 1: 1 observação não marcável', doc.querySelectorAll('#stage-blocks .task-note').length === 1);
-  t('topbar: 3/77 · 3%', doc.getElementById('topbar-progress-text').textContent === '3/77 · 3%');
-  t('sidebar: 3 de 77', /3 de 77 atividades/.test(doc.getElementById('overall-count').textContent));
+  t('topbar: 3/91 · 3%', doc.getElementById('topbar-progress-text').textContent === '3/91 · 3%');
+  t('sidebar: 3 de 91', /3 de 91 atividades/.test(doc.getElementById('overall-count').textContent));
   t('etapa 1: 2 de 12', /2 de 12 atividades/.test(doc.getElementById('stage-progress-text').textContent));
   t('filtro: contagens da etapa', doc.querySelector('[data-count="all"]').textContent === '12' && doc.querySelector('[data-count="pending"]').textContent === '10' && doc.querySelector('[data-count="done"]').textContent === '2');
   t('continua na próxima pendência', /1\.2/.test(doc.getElementById('continue-box').textContent) && /Ubuntu\/WSL/.test(doc.getElementById('continue-box').textContent));
@@ -237,8 +248,8 @@ function click(node) {
   /* ================= Sobre / materiais / checkpoint ================= */
   click(doc.querySelector('.view-link[data-view="materials"]'));
   t('materiais: view visível', doc.getElementById('view-materials').hidden === false && doc.getElementById('view-roadmap').hidden === true);
-  t('materiais: 14 itens', doc.querySelectorAll('#materials-list .material').length === 14);
-  t('materiais: links externos seguros', doc.querySelectorAll('#materials-list a[rel~="noopener"][target="_blank"]').length === 14);
+  t('materiais: 15 itens', doc.querySelectorAll('#materials-list .material').length === 15);
+  t('materiais: links externos seguros', doc.querySelectorAll('#materials-list a[rel~="noopener"][target="_blank"]').length === 15);
   t('materiais: nav ativa', doc.querySelector('.view-link[data-view="materials"]').getAttribute('aria-current') === 'page');
   t('materiais: URL com view', /view=materials/.test(vDom.window.location.search));
 
@@ -252,7 +263,7 @@ function click(node) {
   t('checkpoint: atalho abre etapa relacionada', doc.getElementById('view-roadmap').hidden === false && /Outubro: Redes/.test(doc.getElementById('stage-title').textContent));
   t('checkpoint: competências ficam na etapa', doc.getElementById('ckpt-02') !== null && doc.getElementById('ckpt-03') !== null);
   t('checkpoint: contador independente 1 de 11', doc.getElementById('checkpoint-nav-count').textContent === '1/11');
-  t('checkpoint: não soma no geral', /3 de 77/.test(doc.getElementById('overall-count').textContent));
+  t('checkpoint: não soma no geral', /3 de 91/.test(doc.getElementById('overall-count').textContent));
   click(doc.querySelector('.stage-nav-link[data-stage="7"]'));
   t('checkpoint: nota de certificação na etapa final', /AZ-900.*AZ-104/.test(doc.getElementById('stage-blocks').textContent));
 
@@ -267,13 +278,13 @@ function click(node) {
 
   t('home é a página padrão', hdoc.getElementById('view-home').hidden === false && hdoc.getElementById('view-roadmap').hidden === true);
   t('home: URL sem etapa/view', !/etapa=|view=/.test(hDom.window.location.search));
-  t('home: 3/77 atividades', hdoc.getElementById('home-done').textContent === '3/77');
+  t('home: 3/91 atividades', hdoc.getElementById('home-done').textContent === '3/91');
   t('home: 3%', hdoc.getElementById('home-pct').textContent === '3%');
-  t('home: 0/7 etapas', hdoc.getElementById('home-stages').textContent === '0/7');
-  t('home: estimativa restante', /44–63 h/.test(hdoc.getElementById('home-time').textContent));
+  t('home: 0/8 etapas', hdoc.getElementById('home-stages').textContent === '0/8');
+  t('home: estimativa restante', /54–78 h/.test(hdoc.getElementById('home-time').textContent));
   t('home: contexto do dono', /Progresso de Ana/.test(hdoc.getElementById('home-context').textContent));
   t('home: atualização', /Atualizado em \d{2}\/\d{2}\/\d{4}/.test(hdoc.getElementById('home-updated').textContent));
-  t('home: 7 linhas de etapa', hdoc.querySelectorAll('#home-stage-list .stage-row').length === 7);
+  t('home: 8 linhas de etapa', hdoc.querySelectorAll('#home-stage-list .stage-row').length === 8);
   t('home: checkpoint 1 de 11', /1 de 11/.test(hdoc.getElementById('home-checkpoint-count').textContent));
   t('home: barra geral em 3%', hdoc.getElementById('home-fill').style.width === '3%');
   t('home: etapa 1 em andamento', hdoc.querySelector('#home-stage-list [data-stage="1"] .stage-row-count').textContent === '2/12' && /Em andamento/.test(hdoc.querySelector('#home-stage-list [data-stage="1"] .stage-row-status').textContent));
@@ -436,7 +447,7 @@ function click(node) {
   t('edit: botão compartilhar visível', edoc.getElementById('share-btn').hidden === false);
   t('edit: banner ativo', !edoc.getElementById('edit-banner').hidden && /edit-banner--active/.test(edoc.getElementById('edit-banner').className));
   t('edit: botão sair visível', edoc.getElementById('edit-exit').hidden === false);
-  t('edit: carrega progresso do gist', /3 de 77/.test(edoc.getElementById('overall-count').textContent));
+  t('edit: carrega progresso do gist', /3 de 91/.test(edoc.getElementById('overall-count').textContent));
   t('edit: rodapé sincronizado', /sincronizado/.test(edoc.getElementById('footer-site').textContent));
 
   click(edoc.querySelector('.stage-nav-link[data-stage="2"]'));
@@ -447,7 +458,7 @@ function click(node) {
   const cb = edoc.getElementById('e1-b2-s1');
   cb.checked = true;
   cb.dispatchEvent(new eDom.window.Event('change', { bubbles: true }));
-  t('edit: progresso atualiza na hora', /4 de 77/.test(edoc.getElementById('overall-count').textContent));
+  t('edit: progresso atualiza na hora', /4 de 91/.test(edoc.getElementById('overall-count').textContent));
   await delay(1500);
   t('edit: envio ao gist registrado', eStore.pushes.length === 1);
   const pushed = eStore.pushes.length ? JSON.parse(eStore.pushes[0].files[FILE].content) : {};
@@ -459,7 +470,7 @@ function click(node) {
   const ck = edoc.getElementById('ckpt-02');
   ck.checked = true;
   ck.dispatchEvent(new eDom.window.Event('change', { bubbles: true }));
-  t('edit: checkpoint não mexe no geral', /4 de 77/.test(edoc.getElementById('overall-count').textContent));
+  t('edit: checkpoint não mexe no geral', /4 de 91/.test(edoc.getElementById('overall-count').textContent));
 
   click(edoc.getElementById('share-btn'));
   const shareUrl = edoc.getElementById('share-btn').dataset.url || '';
@@ -488,7 +499,7 @@ function click(node) {
   const uDom = await boot({ authenticated: false, pushes: [], payload: null }, '?etapa=1', {});
   const udoc = uDom.window.document;
   t('sem config: padrão somente leitura', udoc.getElementById('e1-b1-s1').disabled);
-  t('sem config: 0 de 77', /0 de 77/.test(udoc.getElementById('overall-count').textContent));
+  t('sem config: 0 de 91', /0 de 91/.test(udoc.getElementById('overall-count').textContent));
   t('sem config: banner de progresso público', /Progresso publicado/.test(udoc.getElementById('share-lead').textContent));
   t('sem config: sem botão compartilhar', udoc.getElementById('share-btn').hidden);
 
@@ -500,7 +511,7 @@ function click(node) {
   t('share: banner identifica instantâneo', sdoc.getElementById('share-banner').classList.contains('share-banner--snapshot'));
   t('share: banner com data', /instantâneo de \d{2}\/\d{2}\/\d{4}/.test(sdoc.getElementById('share-date').textContent));
   t('share: checkboxes desabilitados', [...sdoc.querySelectorAll('input[type=checkbox]')].every(c => c.disabled));
-  t('share: replica progresso', /4 de 77/.test(sdoc.getElementById('overall-count').textContent));
+  t('share: replica progresso', /4 de 91/.test(sdoc.getElementById('overall-count').textContent));
   t('share: replica checkpoint', sdoc.getElementById('ckpt-02').checked === true);
   t('share: sem botão compartilhar', sdoc.getElementById('share-btn').hidden);
   t('share: botão sair presente', !!sdoc.getElementById('share-exit'));
@@ -513,7 +524,7 @@ function click(node) {
   const hsdoc = homeShareDom.window.document;
   t('home share: view Início', hsdoc.getElementById('view-home').hidden === false);
   t('home share: contexto de instantâneo', /Instantâneo compartilhado/.test(hsdoc.getElementById('home-context').textContent));
-  t('home share: stats do snapshot', hsdoc.getElementById('home-done').textContent === '4/77');
+  t('home share: stats do snapshot', hsdoc.getElementById('home-done').textContent === '4/91');
 
   /* ================= URL direta: etapa e view ================= */
   const routeDom = await boot({ authenticated: false, pushes: [], payload: PAYLOAD }, '?etapa=4', config());
@@ -528,7 +539,7 @@ function click(node) {
   const doneStore = { authenticated: false, pushes: [], payload: allDonePayload(roadmap) };
   const doneDom = await boot(doneStore, '?etapa=1', config());
   const ddoc = doneDom.window.document;
-  t('tudo concluído: 77/77 · 100%', ddoc.getElementById('topbar-progress-text').textContent === '77/77 · 100%');
+  t('tudo concluído: 91/91 · 100%', ddoc.getElementById('topbar-progress-text').textContent === '91/91 · 100%');
   t('tudo concluído: mensagem de conclusão', /Roadmap e checkpoint concluídos/.test(ddoc.getElementById('continue-box').textContent));
   t('tudo concluído: filtro pendente vazio', (function () {
     click(ddoc.querySelector('.filter-btn[data-filter="pending"]'));
@@ -537,9 +548,9 @@ function click(node) {
 
   const homeDoneDom = await boot(doneStore, '', config());
   const hddoc = homeDoneDom.window.document;
-  t('home concluída: 77/77', hddoc.getElementById('home-done').textContent === '77/77');
+  t('home concluída: 91/91', hddoc.getElementById('home-done').textContent === '91/91');
   t('home concluída: 100%', hddoc.getElementById('home-pct').textContent === '100%');
-  t('home concluída: 7/7 etapas', hddoc.getElementById('home-stages').textContent === '7/7');
+  t('home concluída: 7/8 etapas', hddoc.getElementById('home-stages').textContent === '8/8');
   t('home concluída: 0 h restantes', hddoc.getElementById('home-time').textContent === '0 h');
   t('home concluída: revisar checkpoint concluído', /Revisar checkpoint/.test(hddoc.getElementById('home-continue').textContent));
 
